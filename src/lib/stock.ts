@@ -25,7 +25,8 @@ const table = (payload: Payload) => `"${(payload.db as unknown as { schemaName?:
 /** Atomically reserve stock for every line, or nothing at all. */
 export async function holdStock(payload: Payload, items: StockLine[]): Promise<void> {
   await withClient(payload, async (q) => {
-    for (const i of items) {
+    // Same lock order for every buyer, so two carts with {A,B} and {B,A} cannot deadlock.
+    for (const i of [...items].sort((a, b) => a.variantId.localeCompare(b.variantId))) {
       const r = await q(`UPDATE ${table(payload)} SET stock = stock - $1 WHERE id = $2 AND stock >= $1`, [i.qty, i.variantId])
       if (!r.rowCount) throw new CartError('OUT_OF_STOCK', i.name)
     }
@@ -35,5 +36,14 @@ export async function holdStock(payload: Payload, items: StockLine[]): Promise<v
 export async function releaseStock(payload: Payload, items: StockLine[]): Promise<void> {
   await withClient(payload, async (q) => {
     for (const i of items) await q(`UPDATE ${table(payload)} SET stock = stock + $1 WHERE id = $2`, [i.qty, i.variantId])
+  })
+}
+
+/** Atomically move an order from one status to another. False when someone else moved it first. */
+export async function claimStatus(payload: Payload, orderId: number, from: string, to: string): Promise<boolean> {
+  const schema = (payload.db as unknown as { schemaName?: string }).schemaName || 'public'
+  return withClient(payload, async (q) => {
+    const r = await q(`UPDATE "${schema}"."orders" SET status = $1 WHERE id = $2 AND status = $3`, [to, orderId, from])
+    return !!r.rowCount
   })
 }

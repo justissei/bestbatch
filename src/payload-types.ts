@@ -406,7 +406,14 @@ export interface Product {
   variants: {
     label: string;
     price: number;
+    /**
+     * Stok saat ini. Ubah lewat "Tambah/kurangi stok".
+     */
     stock: number;
+    /**
+     * Tambah/kurangi stok: isi +10 setelah restock, -2 untuk barang rusak. Kembali ke 0 setelah disimpan.
+     */
+    stockAdjust?: number | null;
     /**
      * Berat kirim termasuk kemasan.
      */
@@ -829,6 +836,7 @@ export interface ProductsSelect<T extends boolean = true> {
         label?: T;
         price?: T;
         stock?: T;
+        stockAdjust?: T;
         weightGrams?: T;
         id?: T;
       };

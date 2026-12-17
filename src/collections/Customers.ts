@@ -1,4 +1,4 @@
-import type { Access, CollectionConfig } from 'payload'
+import type { Access, CollectionBeforeChangeHook, CollectionConfig } from 'payload'
 import { isAdmin, isStaffUser } from '@/access'
 import { resetEmailHTML, verifyEmailHTML } from '@/emails/accountEmails'
 
@@ -8,8 +8,16 @@ const selfOrStaff: Access = ({ req }) => {
   return false
 }
 
+/** Visitors and customers cannot mark an account verified; only the email link or staff can. */
+const guardVerified: CollectionBeforeChangeHook = ({ data, req, originalDoc }) => {
+  // The email-link verify writes straight to the DB, so this only stops self-service flips via the API.
+  if (!isStaffUser(req) && '_verified' in data) data._verified = originalDoc?._verified ?? false
+  return data
+}
+
 export const Customers: CollectionConfig = {
   slug: 'customers',
+  hooks: { beforeChange: [guardVerified] },
   labels: { singular: 'Pelanggan', plural: 'Pelanggan' },
   admin: { useAsTitle: 'email', group: 'Penjualan', defaultColumns: ['email', 'name', 'phone', 'createdAt'] },
   auth: {

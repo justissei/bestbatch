@@ -110,7 +110,8 @@
       "INVALID_GRIND": "Invalid grind option.",
       "SHIPPING": "That shipping service is unavailable. Please pick again.",
       "UNKNOWN": "We could not start the payment. Try again in a moment.",
-      "CONTACT": "Check your name, email, WhatsApp number and address."
+      "CONTACT": "Check your name, email, WhatsApp number and address.",
+      "RATE_LIMITED": "Too many attempts. Try again in a few minutes."
     },
     "loadingRates": "Calculating shipping…",
     "chooseShipping": "Choose a shipping service or a branch.",

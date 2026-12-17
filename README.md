@@ -30,7 +30,7 @@ tests/unit  tests/int    vitest
 
 ## Payments and shipping
 
-- **Midtrans** (Snap). With `MIDTRANS_SERVER_KEY` empty and `MIDTRANS_IS_PRODUCTION` not `true`, checkout runs a **DEMO payment**: the order page shows a labelled DEMO box with "simulate paid / simulate expired". Those buttons replay the same signed notification Midtrans sends, through the same code (`src/lib/orders.ts`). Once sandbox keys are in `.env`, DEMO mode switches off by itself; set the Midtrans notification URL to `<site>/api/midtrans/notification`.
+- **Midtrans** (Snap). With `PAYMENT_DEMO=true`, `MIDTRANS_SERVER_KEY` empty and `MIDTRANS_IS_PRODUCTION` not `true`, checkout runs a **DEMO payment** (explicit opt-in; a missing key alone never enables it): the order page shows a labelled DEMO box with "simulate paid / simulate expired". Those buttons replay the same signed notification Midtrans sends, through the same code (`src/lib/orders.ts`). Once a Midtrans key is set, DEMO mode is off even if the flag stays; set the Midtrans notification URL to `<site>/api/midtrans/notification`.
 - An order is `paid` only after a notification whose signature verifies and whose status is re-fetched from Midtrans.
 - **Biteship** live rates by postal code and weight. If Biteship fails, branch pickup still works.
 

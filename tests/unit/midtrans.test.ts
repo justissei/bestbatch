@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
-import { mapStatus, verifySignature } from '@/lib/midtrans'
+import { isDemoPayment, mapStatus, verifySignature } from '@/lib/midtrans'
 
 const key = 'SB-Mid-server-TEST'
 const n = { order_id: 'BB-261218-AB12', status_code: '200', gross_amount: '170000.00' }
@@ -38,5 +38,23 @@ describe('mapStatus', () => {
     ['weird', undefined, null],
   ])('%s/%s → %s', (s, f, want) => {
     expect(mapStatus(s, f)).toBe(want)
+  })
+})
+
+describe('isDemoPayment', () => {
+  const env = { ...process.env }
+  const run = (e: Record<string, string | undefined>) => {
+    process.env = { ...env, MIDTRANS_SERVER_KEY: '', MIDTRANS_IS_PRODUCTION: 'false', PAYMENT_DEMO: undefined, ...e }
+    const r = isDemoPayment()
+    process.env = env
+    return r
+  }
+  it('needs an explicit PAYMENT_DEMO=true', () => {
+    expect(run({})).toBe(false)
+    expect(run({ PAYMENT_DEMO: 'true' })).toBe(true)
+  })
+  it('is never on with a Midtrans key or in Midtrans production', () => {
+    expect(run({ PAYMENT_DEMO: 'true', MIDTRANS_SERVER_KEY: 'SB-x' })).toBe(false)
+    expect(run({ PAYMENT_DEMO: 'true', MIDTRANS_IS_PRODUCTION: 'true' })).toBe(false)
   })
 })

@@ -15,19 +15,24 @@ type Props = { params: Promise<{ locale: string; number: string }>; searchParams
 
 export const metadata: Metadata = { robots: { index: false, follow: false } }
 
-const same = (a: string, b: string) => a.length === b.length && timingSafeEqual(Buffer.from(a), Buffer.from(b))
+const same = (a: string, b: string) => {
+  const x = Buffer.from(a), y = Buffer.from(b)
+  return x.length === y.length && timingSafeEqual(x, y)
+}
 
 export default async function OrderPage({ params, searchParams }: Props) {
   const { locale, t } = await pageContext(params)
   const { number } = await params
-  const token = (await searchParams).t ?? ''
+  const raw = (await searchParams).t
+  const token = typeof raw === 'string' ? raw : ''
   const db = await payload()
   const res = await db.find({ collection: 'orders', where: { number: { equals: number } }, limit: 1, depth: 1, overrideAccess: true, showHiddenFields: true })
   const order = res.docs[0]
   if (!order) notFound()
-  const customer = token ? null : await getCurrentCustomer()
+  const tokenOk = !!token && same(token, order.accessToken)
+  const customer = tokenOk ? null : await getCurrentCustomer()
   const ownerId = typeof order.customer === 'object' ? order.customer?.id : order.customer
-  const allowed = (token && same(token, order.accessToken)) || (customer && ownerId === customer.id)
+  const allowed = tokenOk || (customer && ownerId === customer.id)
   if (!allowed) notFound()
 
   const o = t.order
@@ -45,7 +50,7 @@ export default async function OrderPage({ params, searchParams }: Props) {
             <span className="muted">{shortDate(order.createdAt, locale)}</span>
           </div>
           {order.needsReview && order.status === 'paid' && <p className={p.lead}>{o.reviewNote}</p>}
-          {token && <p className="muted" style={{ marginTop: 12 }}>{o.saveLink}</p>}
+          {tokenOk && <p className="muted" style={{ marginTop: 12 }}>{o.saveLink}</p>}
         </div>
       </header>
       <section className={`container ${p.sectionTight}`}>

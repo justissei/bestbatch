@@ -1,12 +1,29 @@
 import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
-import type { CollectionConfig } from 'payload'
+import type { CollectionBeforeChangeHook, CollectionConfig } from 'payload'
 import { isAdmin, isAdminFieldLevel, isStaffUser } from '@/access'
 
 const beansOnly = (_: unknown, sibling: { type?: string }) => sibling?.type === 'beans'
 
+
+type Variant = { id?: string | null; stock?: number | null; stockAdjust?: number | null }
+
+/**
+ * Saves from the admin/API never write the stock number they loaded (it may be stale after checkouts).
+ * They keep the live value and apply stockAdjust as a delta. Server code (seed, no user) may set stock directly.
+ */
+const keepLiveStock: CollectionBeforeChangeHook = ({ data, originalDoc, req, operation }) => {
+  if (!req.user || !Array.isArray(data.variants)) return data
+  const live = new Map<string, number>(((originalDoc?.variants ?? []) as Variant[]).map((v) => [v.id ?? '', v.stock ?? 0]))
+  data.variants = (data.variants as Variant[]).map((v) => {
+    const base = operation === 'update' && v.id && live.has(v.id) ? live.get(v.id)! : (v.stock ?? 0)
+    return { ...v, stock: Math.max(0, base + (Number(v.stockAdjust) || 0)), stockAdjust: 0 }
+  })
+  return data
+}
+
 export const Products: CollectionConfig = {
   slug: 'products',
-  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
+  hooks: { beforeChange: [keepLiveStock], afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   labels: { singular: 'Produk', plural: 'Produk toko' },
   admin: { useAsTitle: 'name', group: 'Toko', defaultColumns: ['name', 'type', 'active', 'featured'] },
   access: {
@@ -42,7 +59,8 @@ export const Products: CollectionConfig = {
       fields: [
         { name: 'label', type: 'text', required: true, localized: true },
         { name: 'price', type: 'number', required: true, min: 0, access: { update: isAdminFieldLevel } },
-        { name: 'stock', type: 'number', required: true, min: 0, defaultValue: 0 },
+        { name: 'stock', type: 'number', required: true, min: 0, defaultValue: 0, admin: { readOnly: true, description: 'Stok saat ini. Ubah lewat "Tambah/kurangi stok".' } },
+        { name: 'stockAdjust', type: 'number', defaultValue: 0, admin: { description: 'Tambah/kurangi stok: isi +10 setelah restock, -2 untuk barang rusak. Kembali ke 0 setelah disimpan.' } },
         { name: 'weightGrams', type: 'number', required: true, min: 1, admin: { description: 'Berat kirim termasuk kemasan.' } },
       ],
     },

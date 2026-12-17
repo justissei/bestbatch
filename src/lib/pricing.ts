@@ -52,6 +52,7 @@ export async function priceCart(payload: Payload, lines: CartLine[], locale: Loc
     let grind: string | undefined
     if (p.type === 'beans') {
       grind = l.grind ?? 'whole-bean'
+      if (typeof grind !== 'string' || grind.length > 40) throw new CartError('INVALID_GRIND')
       if (grinds.size && !grinds.has(grind)) throw new CartError('INVALID_GRIND')
     }
     return { product: p.id, variantId: v.id!, name: p.name, variantLabel: v.label, grind, unitPrice: v.price, qty: l.qty, lineTotal: v.price * l.qty, weightGrams: v.weightGrams * l.qty }

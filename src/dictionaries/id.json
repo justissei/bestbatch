@@ -110,7 +110,8 @@
       "INVALID_GRIND": "Pilihan gilingan tidak valid.",
       "SHIPPING": "Layanan kirim tidak tersedia. Pilih lagi.",
       "UNKNOWN": "Pembayaran belum bisa dibuat. Coba lagi sebentar.",
-      "CONTACT": "Periksa lagi nama, email, nomor WhatsApp, dan alamat."
+      "CONTACT": "Periksa lagi nama, email, nomor WhatsApp, dan alamat.",
+      "RATE_LIMITED": "Terlalu banyak percobaan. Coba lagi beberapa menit lagi."
     },
     "loadingRates": "Menghitung ongkir…",
     "chooseShipping": "Pilih layanan kirim atau cabang.",

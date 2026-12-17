@@ -1,4 +1,5 @@
-import type { CollectionConfig, Field } from 'payload'
+import { APIError, type CollectionAfterChangeHook, type CollectionBeforeChangeHook, type CollectionConfig, type Field } from 'payload'
+import { releaseStock } from '@/lib/stock'
 import { isAdmin, isAdminFieldLevel, isAdminOrStaff, isStaffUser } from '@/access'
 
 const addressFields: Field[] = [
@@ -13,8 +14,29 @@ const addressFields: Field[] = [
 // Money, items and identity are written by the server only; staff may move status and add tracking.
 const locked = { update: isAdminFieldLevel }
 
+
+/** Only a verified Midtrans notification marks an order paid; people in the admin cannot. */
+const noManualPaid: CollectionBeforeChangeHook = ({ data, originalDoc, req, operation }) => {
+  if (req.user && operation === 'update' && data.status === 'paid' && originalDoc?.status !== 'paid') {
+    throw new APIError('Status "Dibayar" hanya dari notifikasi Midtrans.', 400, null, true)
+  }
+  return data
+}
+
+/** Staff cancelling or expiring a pending order gives its held stock back. */
+const releaseOnManualCancel: CollectionAfterChangeHook = async ({ doc, previousDoc, req, operation }) => {
+  if (!req.user || operation !== 'update' || !previousDoc?.stockHeld || previousDoc.status !== 'pending') return doc
+  if (doc.status !== 'cancelled' && doc.status !== 'expired') return doc
+  const items = (doc.items ?? []).map((i: { product: number | { id: number }; variantId: string; qty: number }) => ({
+    product: typeof i.product === 'object' ? i.product.id : i.product, variantId: i.variantId, qty: i.qty,
+  }))
+  await releaseStock(req.payload, items)
+  return req.payload.update({ collection: 'orders', id: doc.id, data: { stockHeld: false }, overrideAccess: true, req })
+}
+
 export const Orders: CollectionConfig = {
   slug: 'orders',
+  hooks: { beforeChange: [noManualPaid], afterChange: [releaseOnManualCancel] },
   labels: { singular: 'Pesanan', plural: 'Pesanan' },
   admin: { useAsTitle: 'number', group: 'Penjualan', defaultColumns: ['number', 'status', 'total', 'fulfilment', 'createdAt'] },
   access: {

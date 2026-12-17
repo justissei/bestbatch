@@ -36,8 +36,9 @@ export function mapStatus(status: string, fraud?: string): OrderStatus | null {
   }
 }
 
-/** No Midtrans key and not production: checkout runs a labelled DEMO payment instead. */
-export const isDemoPayment = () => !process.env.MIDTRANS_SERVER_KEY && process.env.MIDTRANS_IS_PRODUCTION !== 'true'
+/** Labelled DEMO payment: only on explicit PAYMENT_DEMO=true, and never with a Midtrans key or in Midtrans production. */
+export const isDemoPayment = () =>
+  process.env.PAYMENT_DEMO === 'true' && !process.env.MIDTRANS_SERVER_KEY && process.env.MIDTRANS_IS_PRODUCTION !== 'true'
 
 const opts = () => ({
   isProduction: process.env.MIDTRANS_IS_PRODUCTION === 'true',

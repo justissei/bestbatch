@@ -10,6 +10,7 @@ import { localizedPath } from '@/lib/i18n'
 import { CartProvider } from '@/components/shop/CartProvider'
 import { CartButton } from '@/components/shop/CartButton'
 import { CartDrawer } from '@/components/shop/CartDrawer'
+import { Reveal } from '@/components/site/Reveal'
 import '@/styles/globals.css'
 
 const oswald = Oswald({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-oswald', display: 'swap' })
@@ -17,6 +18,9 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-jetbrains', display: 'swap' })
 
 export const generateStaticParams = () => locales.map((locale) => ({ locale }))
+
+// Safety net next to the CMS hooks: pages rebuild at most every 5 minutes.
+export const revalidate = 300
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
@@ -56,6 +60,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <main id="main">{children}</main>
           <Footer locale={locale} t={t} branches={chrome.branches} contact={chrome.contact} />
           <CartDrawer locale={locale} t={t} grindLabels={grindLabels} />
+          <Reveal />
         </CartProvider>
       </body>
     </html>

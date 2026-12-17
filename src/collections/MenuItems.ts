@@ -1,8 +1,10 @@
+import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
 import type { CollectionConfig } from 'payload'
 import { anyone, isAdmin, isAdminFieldLevel, isAdminOrStaff } from '@/access'
 
 export const MenuItems: CollectionConfig = {
   slug: 'menu-items',
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   labels: { singular: 'Menu item', plural: 'Menu kafe' },
   admin: { useAsTitle: 'name', group: 'Konten', defaultColumns: ['name', 'category', 'price', 'available'] },
   access: { read: anyone, create: isAdmin, update: isAdminOrStaff, delete: isAdmin },

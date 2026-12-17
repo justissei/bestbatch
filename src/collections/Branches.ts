@@ -1,8 +1,10 @@
+import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
 import type { CollectionConfig } from 'payload'
 import { anyone, isAdmin } from '@/access'
 
 export const Branches: CollectionConfig = {
   slug: 'branches',
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   admin: { useAsTitle: 'name', group: 'Konten', defaultColumns: ['name', 'whatsapp', 'active'] },
   access: { read: anyone, create: isAdmin, update: isAdmin, delete: isAdmin },
   defaultSort: 'order',

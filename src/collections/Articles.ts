@@ -1,8 +1,10 @@
+import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
 import type { CollectionConfig } from 'payload'
 import { isAdmin, isAdminOrStaff, publishedOrStaff } from '@/access'
 
 export const Articles: CollectionConfig = {
   slug: 'articles',
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   labels: { singular: 'Artikel', plural: 'Jurnal' },
   admin: { useAsTitle: 'title', group: 'Konten', defaultColumns: ['title', 'publishedAt', '_status'] },
   versions: { drafts: true },

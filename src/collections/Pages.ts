@@ -1,8 +1,10 @@
+import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
 import type { CollectionConfig } from 'payload'
 import { anyone, isAdmin } from '@/access'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   labels: { singular: 'Halaman kebijakan', plural: 'Halaman kebijakan' },
   admin: { useAsTitle: 'title', group: 'Konten' },
   access: { read: anyone, create: isAdmin, update: isAdmin, delete: isAdmin },

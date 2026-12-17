@@ -39,7 +39,7 @@ export default async function ShopPage({ params, searchParams }: Props) {
             <p className={p.empty}>{t.common.empty}</p>
           ) : (
             <ul className={p.grid3}>
-              {products.map((x, i) => <ProductCard key={x.id} product={x} t={t} href={localizedPath(locale, `/shop/${x.slug}`)} priority={i < 3} />)}
+              {products.map((x, i) => <ProductCard key={x.id} product={x} t={t} href={localizedPath(locale, `/shop/${x.slug}`)} priority={i < 3} headingLevel={2} />)}
             </ul>
           )}
         </div>

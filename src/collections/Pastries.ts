@@ -1,8 +1,10 @@
+import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
 import type { CollectionConfig } from 'payload'
 import { anyone, isAdmin } from '@/access'
 
 export const Pastries: CollectionConfig = {
   slug: 'pastries',
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   admin: { useAsTitle: 'name', group: 'Konten', defaultColumns: ['name', 'featured', 'seasonal'] },
   access: { read: anyone, create: isAdmin, update: isAdmin, delete: isAdmin },
   defaultSort: 'order',

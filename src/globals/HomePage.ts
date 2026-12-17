@@ -1,8 +1,10 @@
+import { revalidateGlobal } from '@/hooks/revalidate'
 import type { GlobalConfig } from 'payload'
 import { anyone, isAdmin } from '@/access'
 
 export const HomePage: GlobalConfig = {
   slug: 'home-page',
+  hooks: { afterChange: [revalidateGlobal] },
   label: 'Beranda',
   admin: { group: 'Konten' },
   access: { read: anyone, update: isAdmin },

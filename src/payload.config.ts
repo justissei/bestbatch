@@ -49,7 +49,8 @@ export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
   db: postgresAdapter({
-    pool: { connectionString: process.env.DATABASE_URL || '' },
+    // Small pool: Supabase poolers cap clients; serverless instances each open their own pool.
+    pool: { connectionString: process.env.DATABASE_URL || '', max: Number(process.env.DATABASE_POOL_MAX) || 3 },
     // Own schema so the old project's tables in `public` stay untouched.
     schemaName: process.env.DATABASE_SCHEMA || 'bestbatch',
   }),

@@ -1,3 +1,4 @@
+import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
 import type { CollectionConfig } from 'payload'
 import { isAdmin, isAdminFieldLevel, isStaffUser } from '@/access'
 
@@ -5,6 +6,7 @@ const beansOnly = (_: unknown, sibling: { type?: string }) => sibling?.type === 
 
 export const Products: CollectionConfig = {
   slug: 'products',
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   labels: { singular: 'Produk', plural: 'Produk toko' },
   admin: { useAsTitle: 'name', group: 'Toko', defaultColumns: ['name', 'type', 'active', 'featured'] },
   access: {

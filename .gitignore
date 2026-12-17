@@ -3,3 +3,8 @@
 node_modules/
 .next/
 _example/
+.superpowers/
+media/
+*.tsbuildinfo
+.pgdata/
+next-env.d.ts

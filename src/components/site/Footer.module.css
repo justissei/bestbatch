@@ -1,0 +1,11 @@
+.footer { background: var(--ink); color: var(--paper); margin-top: 96px; }
+.top { display: grid; gap: 40px; padding-block: 64px 40px; grid-template-columns: 1fr; }
+.brand { font-size: 2.2rem; }
+.blurb { color: var(--grey-300); max-width: 36ch; margin-top: 16px; }
+.col h2 { font-family: var(--font-body); text-transform: none; font-size: 0.82rem; font-weight: 600; letter-spacing: 0; color: var(--grey-300); margin-bottom: 12px; }
+.col a { display: inline-flex; align-items: center; min-height: 36px; text-decoration: none; color: var(--paper); }
+.col a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.col address { font-style: normal; color: var(--grey-300); font-size: 0.92rem; }
+.bottom { border-top: 1px solid rgba(246,245,242,.16); padding-block: 20px 28px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 0.85rem; color: var(--grey-300); }
+.footer :focus-visible { outline-color: var(--paper); }
+@media (min-width: 760px) { .top { grid-template-columns: 1.4fr 1fr 1fr 1fr; } }

@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Dict, Locale } from '@/lib/i18n'
 import { localizedPath } from '@/lib/i18n'
 import { LanguageSwitcher } from './LanguageSwitcher'
@@ -13,12 +13,17 @@ type Props = { locale: Locale; t: Dict['nav']; tools?: React.ReactNode }
 
 export function Header({ locale, t, tools }: Props) {
   const [open, setOpen] = useState(false)
+  const toggle = useRef<HTMLButtonElement>(null)
   const pathname = usePathname()
 
   useEffect(() => setOpen(false), [pathname])
   useEffect(() => {
     if (!open) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      toggle.current?.focus()
+    }
     document.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
     return () => {
@@ -35,7 +40,7 @@ export function Header({ locale, t, tools }: Props) {
         <Link href={localizedPath(locale, '/')} className={s.brand} aria-label="Best Batch">
           <Wordmark />
         </Link>
-        <nav className={s.nav} aria-label="Utama">
+        <nav className={s.nav} aria-label={locale === 'id' ? 'Utama' : 'Main'}>
           <ul>
             {mainNav.map((n) => (
               <li key={n.key}>
@@ -51,6 +56,7 @@ export function Header({ locale, t, tools }: Props) {
           <div className={s.lang}><LanguageSwitcher locale={locale} label={t.language} /></div>
           <button
             type="button"
+            ref={toggle}
             className={s.burger}
             aria-expanded={open}
             aria-controls="mobile-nav"

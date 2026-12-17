@@ -16,6 +16,9 @@ import { Pastries } from './collections/Pastries'
 import { Articles } from './collections/Articles'
 import { Pages } from './collections/Pages'
 import { Inquiries } from './collections/Inquiries'
+import { Products } from './collections/Products'
+import { Customers } from './collections/Customers'
+import { Orders } from './collections/Orders'
 import { Site } from './globals/Site'
 import { HomePage } from './globals/HomePage'
 import { AboutPage } from './globals/AboutPage'
@@ -32,7 +35,7 @@ export default buildConfig({
     meta: { titleSuffix: ' · Best Batch Admin' },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Users, Media, Branches, MenuItems, Pastries, Articles, Pages, Inquiries],
+  collections: [Users, Customers, Orders, Products, Media, Branches, MenuItems, Pastries, Articles, Pages, Inquiries],
   globals: [Site, HomePage, AboutPage],
   localization: {
     locales: [

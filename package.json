@@ -14,7 +14,7 @@
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "test": "cross-env NODE_OPTIONS=--no-deprecation vitest run",
     "db": "node scripts/db.mjs",
-    "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/index.ts"
+    "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed/run.ts"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.97.0",

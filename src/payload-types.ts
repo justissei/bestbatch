@@ -64,10 +64,14 @@ export type SupportedTimezones =
 export interface Config {
   auth: {
     users: UserAuthOperations;
+    customers: CustomerAuthOperations;
   };
   blocks: {};
   collections: {
     users: User;
+    customers: Customer;
+    orders: Order;
+    products: Product;
     media: Media;
     branches: Branch;
     'menu-items': MenuItem;
@@ -83,6 +87,9 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
+    customers: CustomersSelect<false> | CustomersSelect<true>;
+    orders: OrdersSelect<false> | OrdersSelect<true>;
+    products: ProductsSelect<false> | ProductsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     branches: BranchesSelect<false> | BranchesSelect<true>;
     'menu-items': MenuItemsSelect<false> | MenuItemsSelect<true>;
@@ -113,13 +120,31 @@ export interface Config {
   widgets: {
     collections: CollectionsWidget;
   };
-  user: User;
+  user: User | Customer;
   jobs: {
     tasks: unknown;
     workflows: unknown;
   };
 }
 export interface UserAuthOperations {
+  forgotPassword: {
+    email: string;
+    password: string;
+  };
+  login: {
+    email: string;
+    password: string;
+  };
+  registerFirstUser: {
+    email: string;
+    password: string;
+  };
+  unlock: {
+    email: string;
+    password: string;
+  };
+}
+export interface CustomerAuthOperations {
   forgotPassword: {
     email: string;
     password: string;
@@ -164,6 +189,157 @@ export interface User {
     | null;
   password?: string | null;
   collection: 'users';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "customers".
+ */
+export interface Customer {
+  id: number;
+  name: string;
+  phone?: string | null;
+  addresses?:
+    | {
+        label?: string | null;
+        recipient: string;
+        phone: string;
+        line1: string;
+        city: string;
+        province: string;
+        postalCode: string;
+        isPrimary?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  _verified?: boolean | null;
+  _verificationToken?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'customers';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orders".
+ */
+export interface Order {
+  id: number;
+  number: string;
+  accessToken: string;
+  customer?: (number | null) | Customer;
+  contact: {
+    name: string;
+    email: string;
+    phone: string;
+  };
+  fulfilment: 'delivery' | 'pickup';
+  pickupBranch?: (number | null) | Branch;
+  address?: {
+    recipient?: string | null;
+    phone?: string | null;
+    line1?: string | null;
+    city?: string | null;
+    province?: string | null;
+    postalCode?: string | null;
+  };
+  shipping?: {
+    optionId?: string | null;
+    courier?: string | null;
+    service?: string | null;
+    label?: string | null;
+    etd?: string | null;
+  };
+  items: {
+    product: number | Product;
+    variantId: string;
+    name: string;
+    variantLabel: string;
+    grind?: string | null;
+    unitPrice: number;
+    qty: number;
+    lineTotal: number;
+    weightGrams?: number | null;
+    id?: string | null;
+  }[];
+  subtotal: number;
+  shippingCost: number;
+  total: number;
+  status: 'pending' | 'paid' | 'shipped' | 'completed' | 'expired' | 'cancelled' | 'refunded';
+  trackingNumber?: string | null;
+  /**
+   * Pembayaran masuk setelah pesanan kedaluwarsa, atau ditandai fraud challenge.
+   */
+  needsReview?: boolean | null;
+  stockHeld?: boolean | null;
+  payment?: {
+    snapToken?: string | null;
+    redirectUrl?: string | null;
+    transactionId?: string | null;
+    paymentType?: string | null;
+    rawStatus?: string | null;
+    demo?: boolean | null;
+  };
+  locale?: ('id' | 'en') | null;
+  source?: 'web' | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "branches".
+ */
+export interface Branch {
+  id: number;
+  name: string;
+  slug: string;
+  order?: number | null;
+  address: string;
+  postalCode?: string | null;
+  /**
+   * Link Google Maps untuk tombol "Buka di Google Maps".
+   */
+  mapsUrl?: string | null;
+  /**
+   * URL embed (Bagikan → Sematkan peta → ambil src).
+   */
+  mapsEmbedUrl?: string | null;
+  /**
+   * Format 62812xxxx
+   */
+  whatsapp: string;
+  hours?:
+    | {
+        label: string;
+        time: string;
+        id?: string | null;
+      }[]
+    | null;
+  facilities?:
+    | {
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  note?: string | null;
+  image?: (number | null) | Media;
+  active?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -212,43 +388,40 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "branches".
+ * via the `definition` "products".
  */
-export interface Branch {
+export interface Product {
   id: number;
+  type: 'beans' | 'merch';
   name: string;
   slug: string;
-  order?: number | null;
-  address: string;
-  postalCode?: string | null;
-  /**
-   * Link Google Maps untuk tombol "Buka di Google Maps".
-   */
-  mapsUrl?: string | null;
-  /**
-   * URL embed (Bagikan → Sematkan peta → ambil src).
-   */
-  mapsEmbedUrl?: string | null;
-  /**
-   * Format 62812xxxx
-   */
-  whatsapp: string;
-  hours?:
-    | {
-        label: string;
-        time: string;
-        id?: string | null;
-      }[]
-    | null;
-  facilities?:
-    | {
-        label: string;
-        id?: string | null;
-      }[]
-    | null;
-  note?: string | null;
-  image?: (number | null) | Media;
+  description?: string | null;
+  images?: (number | Media)[] | null;
+  featured?: boolean | null;
   active?: boolean | null;
+  order?: number | null;
+  /**
+   * Beans: per berat (250g, 500g, 1kg). Merch: per ukuran.
+   */
+  variants: {
+    label: string;
+    price: number;
+    stock: number;
+    /**
+     * Berat kirim termasuk kemasan.
+     */
+    weightGrams: number;
+    id?: string | null;
+  }[];
+  origin?: string | null;
+  process?: string | null;
+  /**
+   * Pisahkan dengan koma.
+   */
+  tastingNotes?: string | null;
+  roastProfile?: ('light' | 'medium' | 'medium-dark' | 'dark') | null;
+  lot?: string | null;
+  roastDate?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -409,6 +582,18 @@ export interface PayloadLockedDocument {
         value: number | User;
       } | null)
     | ({
+        relationTo: 'customers';
+        value: number | Customer;
+      } | null)
+    | ({
+        relationTo: 'orders';
+        value: number | Order;
+      } | null)
+    | ({
+        relationTo: 'products';
+        value: number | Product;
+      } | null)
+    | ({
         relationTo: 'media';
         value: number | Media;
       } | null)
@@ -437,10 +622,15 @@ export interface PayloadLockedDocument {
         value: number | Inquiry;
       } | null);
   globalSlug?: string | null;
-  user: {
-    relationTo: 'users';
-    value: number | User;
-  };
+  user:
+    | {
+        relationTo: 'users';
+        value: number | User;
+      }
+    | {
+        relationTo: 'customers';
+        value: number | Customer;
+      };
   updatedAt: string;
   createdAt: string;
 }
@@ -450,10 +640,15 @@ export interface PayloadLockedDocument {
  */
 export interface PayloadPreference {
   id: number;
-  user: {
-    relationTo: 'users';
-    value: number | User;
-  };
+  user:
+    | {
+        relationTo: 'users';
+        value: number | User;
+      }
+    | {
+        relationTo: 'customers';
+        value: number | Customer;
+      };
   key?: string | null;
   value?:
     | {
@@ -502,6 +697,149 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "customers_select".
+ */
+export interface CustomersSelect<T extends boolean = true> {
+  name?: T;
+  phone?: T;
+  addresses?:
+    | T
+    | {
+        label?: T;
+        recipient?: T;
+        phone?: T;
+        line1?: T;
+        city?: T;
+        province?: T;
+        postalCode?: T;
+        isPrimary?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  _verified?: T;
+  _verificationToken?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "orders_select".
+ */
+export interface OrdersSelect<T extends boolean = true> {
+  number?: T;
+  accessToken?: T;
+  customer?: T;
+  contact?:
+    | T
+    | {
+        name?: T;
+        email?: T;
+        phone?: T;
+      };
+  fulfilment?: T;
+  pickupBranch?: T;
+  address?:
+    | T
+    | {
+        recipient?: T;
+        phone?: T;
+        line1?: T;
+        city?: T;
+        province?: T;
+        postalCode?: T;
+      };
+  shipping?:
+    | T
+    | {
+        optionId?: T;
+        courier?: T;
+        service?: T;
+        label?: T;
+        etd?: T;
+      };
+  items?:
+    | T
+    | {
+        product?: T;
+        variantId?: T;
+        name?: T;
+        variantLabel?: T;
+        grind?: T;
+        unitPrice?: T;
+        qty?: T;
+        lineTotal?: T;
+        weightGrams?: T;
+        id?: T;
+      };
+  subtotal?: T;
+  shippingCost?: T;
+  total?: T;
+  status?: T;
+  trackingNumber?: T;
+  needsReview?: T;
+  stockHeld?: T;
+  payment?:
+    | T
+    | {
+        snapToken?: T;
+        redirectUrl?: T;
+        transactionId?: T;
+        paymentType?: T;
+        rawStatus?: T;
+        demo?: T;
+      };
+  locale?: T;
+  source?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products_select".
+ */
+export interface ProductsSelect<T extends boolean = true> {
+  type?: T;
+  name?: T;
+  slug?: T;
+  description?: T;
+  images?: T;
+  featured?: T;
+  active?: T;
+  order?: T;
+  variants?:
+    | T
+    | {
+        label?: T;
+        price?: T;
+        stock?: T;
+        weightGrams?: T;
+        id?: T;
+      };
+  origin?: T;
+  process?: T;
+  tastingNotes?: T;
+  roastProfile?: T;
+  lot?: T;
+  roastDate?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

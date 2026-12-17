@@ -23,7 +23,7 @@ export const Branches: CollectionConfig = {
         { name: 'time', type: 'text', required: true },
       ],
     },
-    { name: 'facilities', type: 'array', localized: true, fields: [{ name: 'label', type: 'text', required: true }] },
+    { name: 'facilities', type: 'array', fields: [{ name: 'label', type: 'text', required: true, localized: true }] },
     { name: 'note', type: 'textarea', localized: true },
     { name: 'image', type: 'upload', relationTo: 'media' },
     { name: 'active', type: 'checkbox', defaultValue: true },

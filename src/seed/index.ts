@@ -110,12 +110,12 @@ export async function seed(payload: Payload) {
     const src = slug === 'site' ? site : slug === 'home-page' ? d.home : d.about
     const en = pick(src, 'en') as Record<string, unknown>
     for (const [k, v] of Object.entries(en)) {
-      const rows = (saved as Record<string, unknown>)[k]
+      const rows = (saved as unknown as Record<string, unknown>)[k]
       if (Array.isArray(v) && Array.isArray(rows)) en[k] = v.map((row, i) => ({ ...(row as object), id: (rows[i] as { id: string }).id }))
     }
     const id = pick(src, 'id') as Record<string, unknown>
     for (const [k, v] of Object.entries(id)) {
-      const rows = (saved as Record<string, unknown>)[k]
+      const rows = (saved as unknown as Record<string, unknown>)[k]
       if (Array.isArray(v) && Array.isArray(rows)) id[k] = v.map((row, i) => ({ ...(row as object), id: (rows[i] as { id: string }).id }))
     }
     await payload.updateGlobal({ slug, locale: 'id', data: id as never })

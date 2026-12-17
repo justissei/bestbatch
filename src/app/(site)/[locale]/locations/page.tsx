@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { pageContext } from '@/lib/page'
+import { pageMetadata } from '@/lib/seo'
 import { localizedPath } from '@/lib/i18n'
 import { getBranches } from '@/lib/content'
 import { BranchDetail } from '@/components/branches/BranchDetail'
@@ -9,8 +10,8 @@ import p from '@/components/site/page.module.css'
 type Props = { params: Promise<{ locale: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { t } = await pageContext(params)
-  return { title: t.locations.title, description: t.locations.lead }
+  const { t, locale } = await pageContext(params)
+  return pageMetadata({ locale, path: '/locations', title: t.locations.title, description: t.locations.lead })
 }
 
 export default async function LocationsPage({ params }: Props) {

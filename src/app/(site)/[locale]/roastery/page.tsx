@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { pageContext } from '@/lib/page'
+import { pageMetadata } from '@/lib/seo'
 import { localizedPath } from '@/lib/i18n'
 import { getAbout, getProducts } from '@/lib/content'
 import { ProductCard } from '@/components/shop/ProductCard'
@@ -10,7 +11,7 @@ type Props = { params: Promise<{ locale: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { t, locale } = await pageContext(params)
   const about = await getAbout(locale)
-  return { title: t.nav.roastery, description: about.chapters?.[0]?.body || undefined }
+  return pageMetadata({ locale, path: '/roastery', title: t.nav.roastery, description: about.chapters?.[0]?.body })
 }
 
 export default async function RoasteryPage({ params }: Props) {

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { pageContext } from '@/lib/page'
+import { pageMetadata } from '@/lib/seo'
 import { getPolicy } from '@/lib/content'
 import p from '@/components/site/page.module.css'
 
@@ -13,7 +14,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await pageContext(params)
   const slug = asSlug((await params).policy)
   const page = slug && (await getPolicy(locale, slug))
-  return page ? { title: page.title } : {}
+  return page && slug ? pageMetadata({ locale, path: `/${slug}`, title: page.title }) : {}
 }
 
 export default async function PolicyPage({ params }: Props) {

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { pageContext } from '@/lib/page'
+import { pageMetadata } from '@/lib/seo'
 import { getPastries, getSite } from '@/lib/content'
 import { rupiah } from '@/lib/format'
 import { pastryOrderMessage, waLink } from '@/lib/whatsapp'
@@ -12,8 +13,8 @@ import type { Pastry } from '@/payload-types'
 type Props = { params: Promise<{ locale: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { t } = await pageContext(params)
-  return { title: t.pastry.title, description: t.pastry.lead }
+  const { t, locale } = await pageContext(params)
+  return pageMetadata({ locale, path: '/pastry', title: t.pastry.title, description: t.pastry.lead })
 }
 
 export default async function PastryPage({ params }: Props) {

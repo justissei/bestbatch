@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { pageContext } from '@/lib/page'
+import { pageMetadata } from '@/lib/seo'
 import { localizedPath } from '@/lib/i18n'
 import { getProducts } from '@/lib/content'
 import { ProductCard } from '@/components/shop/ProductCard'
@@ -10,8 +11,8 @@ import f from '@/components/site/Filters.module.css'
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ type?: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { t } = await pageContext(params)
-  return { title: t.nav.shop, description: t.meta.description }
+  const { t, locale } = await pageContext(params)
+  return pageMetadata({ locale, path: '/shop', title: t.nav.shop, description: t.meta.description })
 }
 
 export default async function ShopPage({ params, searchParams }: Props) {

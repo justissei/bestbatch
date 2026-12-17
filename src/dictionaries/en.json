@@ -208,7 +208,9 @@
     "products": "Shop",
     "pastries": "Pastry",
     "menu": "Menu",
-    "articles": "Journal"
+    "articles": "Journal",
+    "title": "Search",
+    "submit": "Search"
   },
   "home": {
     "heroCtaBeans": "See this week's beans",

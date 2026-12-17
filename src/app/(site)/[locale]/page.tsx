@@ -6,8 +6,18 @@ import { rupiah } from '@/lib/format'
 import { Button } from '@/components/site/Button'
 import { Photo } from '@/components/site/Photo'
 import { Stamp } from '@/components/site/Stamp'
+import type { Metadata } from 'next'
+import { jsonLd, pageMetadata, siteUrl } from '@/lib/seo'
 import p from '@/components/site/page.module.css'
 import s from './home.module.css'
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  if (!isLocale(locale)) return {}
+  const t = await getDictionary(locale)
+  const title = `${t.meta.siteName} · ${t.meta.tagline}`
+  return { ...pageMetadata({ locale, path: '/', title, description: t.meta.description }), title: { absolute: title } }
+}
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
@@ -23,8 +33,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const featuredPastry = pastries.filter((x) => x.featured).slice(0, 3)
   const ph = t.common.placeholderPhoto
 
+  const org = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Best Batch', url: siteUrl(), slogan: 'Uncommonly Made ◆ Uncommon Good' }
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(org)} />
       <section className={p.paper}>
         <div className={`container ${s.hero}`}>
           <div>

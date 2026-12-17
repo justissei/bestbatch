@@ -37,6 +37,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const grindLabels = Object.fromEntries((site.grindOptions ?? []).map((g) => [g.value, g.label]))
   const tools = (
     <>
+      <Link href={localizedPath(locale, '/search')} aria-label={t.search.title} style={{ width: 44, height: 44, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5L21 21" /></svg>
+      </Link>
       <Link href={localizedPath(locale, '/account')} aria-label={t.nav.account} style={{ width: 44, height: 44, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
       </Link>

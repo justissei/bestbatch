@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { pageContext } from '@/lib/page'
+import { jsonLd, pageMetadata, productJsonLd } from '@/lib/seo'
 import { localizedPath } from '@/lib/i18n'
 import { getProduct, getSite } from '@/lib/content'
 import { shortDate } from '@/lib/format'
@@ -15,7 +16,7 @@ type Props = { params: Promise<{ locale: string; slug: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await pageContext(params)
   const x = await getProduct(locale, (await params).slug)
-  return x ? { title: x.name, description: x.description || undefined } : {}
+  return x ? pageMetadata({ locale, path: `/shop/${x.slug}`, title: x.name, description: x.description, image: typeof x.images?.[0] === 'object' ? x.images?.[0]?.url : undefined }) : {}
 }
 
 export default async function ProductPage({ params }: Props) {
@@ -33,6 +34,7 @@ export default async function ProductPage({ params }: Props) {
     : []
   return (
     <section className={p.section}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(productJsonLd(product, locale))} />
       <div className="container" style={{ display: 'grid', gap: 48, gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', alignItems: 'start' }}>
         <div style={{ display: 'grid', gap: 12 }}>
           <Photo media={product.images?.[0]} alt={product.name} ratio="4 / 5" sizes="(min-width: 900px) 50vw, 100vw" priority placeholderLabel={t.common.placeholderPhoto} />

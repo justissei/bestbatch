@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { pageContext } from '@/lib/page'
+import { branchJsonLd, jsonLd, pageMetadata } from '@/lib/seo'
 import { localizedPath } from '@/lib/i18n'
 import { getBranch, getMenuItems } from '@/lib/content'
 import { rupiah } from '@/lib/format'
@@ -13,7 +14,7 @@ type Props = { params: Promise<{ locale: string; slug: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await pageContext(params)
   const b = await getBranch(locale, (await params).slug)
-  return b ? { title: b.name, description: b.address } : {}
+  return b ? pageMetadata({ locale, path: `/locations/${b.slug}`, title: b.name, description: b.address }) : {}
 }
 
 export default async function BranchPage({ params }: Props) {
@@ -24,6 +25,7 @@ export default async function BranchPage({ params }: Props) {
   const cats = ['coffee', 'non-coffee', 'food'] as const
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(branchJsonLd(branch, locale))} />
       <section className={`${p.section} ${p.paper}`}>
         <div className="container">
           <p className={p.logLabel}><Link className="text-link" href={localizedPath(locale, '/locations')}>{t.locations.title}</Link></p>

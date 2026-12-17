@@ -208,7 +208,9 @@
     "products": "Toko",
     "pastries": "Pastry",
     "menu": "Menu",
-    "articles": "Jurnal"
+    "articles": "Jurnal",
+    "title": "Cari",
+    "submit": "Cari"
   },
   "home": {
     "heroCtaBeans": "Lihat biji kopi minggu ini",

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { pageContext } from '@/lib/page'
+import { pageMetadata } from '@/lib/seo'
 import { localizedPath } from '@/lib/i18n'
 import { getArticle } from '@/lib/content'
 import { shortDate } from '@/lib/format'
@@ -15,7 +16,7 @@ type Props = { params: Promise<{ locale: string; slug: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await pageContext(params)
   const a = await getArticle(locale, (await params).slug)
-  return a ? { title: a.meta?.title || a.title, description: a.meta?.description || a.excerpt || undefined } : {}
+  return a ? pageMetadata({ locale, path: `/journal/${a.slug}`, title: a.meta?.title || a.title, description: a.meta?.description || a.excerpt, image: typeof a.cover === 'object' ? a.cover?.url : undefined }) : {}
 }
 
 export default async function ArticlePage({ params }: Props) {

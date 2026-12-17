@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { pageContext } from '@/lib/page'
+import { pageMetadata } from '@/lib/seo'
 import { localizedPath } from '@/lib/i18n'
 import { getBranches, getMenuItems } from '@/lib/content'
 import { rupiah } from '@/lib/format'
@@ -12,8 +13,8 @@ type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ bran
 const cats = ['coffee', 'non-coffee', 'food'] as const
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { t } = await pageContext(params)
-  return { title: t.menu.title, description: t.menu.lead }
+  const { t, locale } = await pageContext(params)
+  return pageMetadata({ locale, path: '/menu', title: t.menu.title, description: t.menu.lead })
 }
 
 export default async function MenuPage({ params, searchParams }: Props) {

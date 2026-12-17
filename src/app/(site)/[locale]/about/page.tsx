@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { pageContext } from '@/lib/page'
+import { pageMetadata } from '@/lib/seo'
 import { getAbout, getHome } from '@/lib/content'
 import { Photo } from '@/components/site/Photo'
 import p from '@/components/site/page.module.css'
@@ -9,7 +10,7 @@ type Props = { params: Promise<{ locale: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { t, locale } = await pageContext(params)
   const about = await getAbout(locale)
-  return { title: t.about.title, description: about.intro || undefined }
+  return pageMetadata({ locale, path: '/about', title: t.about.title, description: about.intro })
 }
 
 export default async function AboutPage({ params }: Props) {

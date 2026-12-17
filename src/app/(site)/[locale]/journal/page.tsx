@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { pageContext } from '@/lib/page'
+import { pageMetadata } from '@/lib/seo'
 import { localizedPath } from '@/lib/i18n'
 import { getArticles } from '@/lib/content'
 import { shortDate } from '@/lib/format'
@@ -11,8 +12,8 @@ import p from '@/components/site/page.module.css'
 type Props = { params: Promise<{ locale: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { t } = await pageContext(params)
-  return { title: t.journal.title, description: t.journal.lead }
+  const { t, locale } = await pageContext(params)
+  return pageMetadata({ locale, path: '/journal', title: t.journal.title, description: t.journal.lead })
 }
 
 export default async function JournalPage({ params }: Props) {

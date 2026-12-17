@@ -280,5 +280,31 @@
     "central": "Head office",
     "branches": "Branch contacts",
     "formTitle": "Send a message"
+  },
+  "business": {
+    "title": "Business & Partnerships",
+    "lead": "One production kitchen for coffee and pastry. We supply cafes, offices and events to the same standard as our own branches.",
+    "capabilityTitle": "What we produce",
+    "capability": [
+      {
+        "title": "Roastery",
+        "body": "Small-batch roasting, 12 kg per batch. Roast profiles can be tuned for espresso or manual brewing."
+      },
+      {
+        "title": "Central kitchen",
+        "body": "Pastry and food baked daily for our three branches, with room to grow for partners."
+      }
+    ],
+    "offersTitle": "Ways to work with us",
+    "offers": {
+      "wholesale": "Regular supply for cafes and restaurants. House blend or single origin, ground for your brewer.",
+      "pastry-supply": "Croissants, bread and cakes for your counter. Bulk orders on a fixed delivery schedule.",
+      "corporate": "Coffee and pastry for meetings, office events and hampers.",
+      "collaboration": "Joint menus, pop-ups or limited products with other brands."
+    },
+    "factsLabel": "Production numbers",
+    "formTitle": "Tell us what you need",
+    "formLead": "Fill in the form below. Our team replies by email or WhatsApp.",
+    "toForm": "Go to the partnership form"
   }
 }

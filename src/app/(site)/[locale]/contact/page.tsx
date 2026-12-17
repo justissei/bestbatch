@@ -4,6 +4,7 @@ import { pageContext } from '@/lib/page'
 import { localizedPath } from '@/lib/i18n'
 import { getBranches, getSite } from '@/lib/content'
 import { reservationMessage, waLink } from '@/lib/whatsapp'
+import { InquiryForm } from '@/components/forms/InquiryForm'
 import p from '@/components/site/page.module.css'
 
 type Props = { params: Promise<{ locale: string }> }
@@ -43,6 +44,12 @@ export default async function ContactPage({ params }: Props) {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+      <section className={`${p.section} ${p.paper}`}>
+        <div className="container">
+          <h2 style={{ marginBottom: 32 }}>{t.contact.formTitle}</h2>
+          <InquiryForm t={t} fixedType="contact" />
         </div>
       </section>
     </>

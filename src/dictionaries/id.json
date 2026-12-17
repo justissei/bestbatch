@@ -280,5 +280,31 @@
     "central": "Kontak pusat",
     "branches": "Kontak cabang",
     "formTitle": "Kirim pesan"
+  },
+  "business": {
+    "title": "Kerja Sama",
+    "lead": "Satu dapur produksi untuk kopi dan pastry. Kami memasok kafe, kantor, dan acara dengan standar yang sama seperti di cabang kami.",
+    "capabilityTitle": "Yang kami produksi",
+    "capability": [
+      {
+        "title": "Roastery",
+        "body": "Sangrai batch kecil, 12 kg per batch. Profil sangrai bisa disesuaikan untuk espresso atau seduh manual."
+      },
+      {
+        "title": "Central kitchen",
+        "body": "Pastry dan makanan dipanggang setiap hari untuk tiga cabang kami, dan bisa diperluas untuk mitra."
+      }
+    ],
+    "offersTitle": "Bentuk kerja sama",
+    "offers": {
+      "wholesale": "Pasokan rutin untuk kafe dan restoran. House blend atau single origin, digiling sesuai alat seduh.",
+      "pastry-supply": "Croissant, roti, dan kue untuk etalase kamu. Pesanan besar dengan jadwal kirim tetap.",
+      "corporate": "Kopi dan pastry untuk rapat, acara kantor, dan hampers.",
+      "collaboration": "Menu bersama, pop-up, atau produk edisi terbatas dengan brand lain."
+    },
+    "factsLabel": "Angka produksi",
+    "formTitle": "Ceritakan kebutuhanmu",
+    "formLead": "Isi form di bawah. Tim kami membalas lewat email atau WhatsApp.",
+    "toForm": "Isi form kerja sama"
   }
 }

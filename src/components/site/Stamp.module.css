@@ -1,0 +1,8 @@
+.stamp {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+  line-height: 1.3; padding: 5px 10px; border: 1px solid var(--ink); color: var(--ink); background: var(--white);
+  transform: rotate(-1.1deg); white-space: nowrap;
+}
+.ghost { border-color: var(--grey-300); color: var(--grey-700); }
+.solid { background: var(--ink); color: var(--white); }

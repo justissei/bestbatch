@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+_example
+.superpowers
+.pgdata
+media
+node_modules
+.next
+tests
+docs
+graphify-out

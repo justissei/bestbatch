@@ -1,0 +1,16 @@
+.form { display: grid; gap: 28px; margin-top: 32px; }
+.legend { font-size: .85rem; font-weight: 600; color: var(--grey-700); margin-bottom: 10px; padding: 0; }
+.form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.options { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { position: relative; }
+.opt input { position: absolute; opacity: 0; inset: 0; margin: 0; }
+.opt span { display: inline-flex; flex-direction: column; justify-content: center; min-height: 48px; padding: 8px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+.opt span small { color: var(--grey-700); font-size: .78rem; }
+.opt input:checked + span { border-color: var(--ink); background: var(--ink); color: var(--white); }
+.opt input:checked + span small { color: var(--grey-300); }
+.opt input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 3px; }
+.opt input:disabled + span { color: var(--grey-700); text-decoration: line-through; background: var(--grey-100); }
+.opt:hover input:not(:disabled):not(:checked) + span { border-color: var(--ink); }
+.help { font-size: .88rem; color: var(--grey-700); margin-top: 8px; }
+.buy { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.price { font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }

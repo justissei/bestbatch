@@ -1,0 +1,22 @@
+:root {
+  --white: #ffffff;
+  --paper: #f6f5f2;
+  --paper-2: #efeeea;
+  --ink: #232322;
+  --grey-900: #3a3a38;
+  --grey-700: #6f706f;
+  --grey-300: #d8d6d0;
+  --grey-200: #e4e2dc;
+  --grey-100: #ecece8;
+  --line: rgba(35, 35, 34, 0.14);
+
+  --font-display: var(--font-oswald), 'Oswald', sans-serif;
+  --font-body: var(--font-inter), 'Inter', sans-serif;
+  --font-mono: var(--font-jetbrains), 'JetBrains Mono', monospace;
+
+  --ease: cubic-bezier(0.22, 0.68, 0.35, 1);
+  --radius: 2px;
+  --nav-h: 68px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --max: 1320px;
+}

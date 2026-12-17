@@ -22,7 +22,7 @@ export function Photo({ media, alt, ratio = '4 / 3', sizes, priority, placeholde
         <Image src={m.url} alt={m.alt || alt} fill sizes={sizes} priority={priority} fetchPriority={priority ? 'high' : undefined} />
       ) : (
         <div className={s.placeholder} role="img" aria-label={`${alt}. ${placeholderLabel}`}>
-          <Stamp tone="ghost">{placeholderLabel}</Stamp>
+          {placeholderLabel && <Stamp tone="ghost">{placeholderLabel}</Stamp>}
         </div>
       )}
     </div>

@@ -46,7 +46,8 @@
     "readArticle": "Read article",
     "allBranches": "All branches",
     "price": "Price",
-    "from": "From"
+    "from": "From",
+    "free": "Free"
   },
   "cart": {
     "title": "Cart",
@@ -108,8 +109,12 @@
       "OUT_OF_STOCK": "Not enough stock for",
       "INVALID_GRIND": "Invalid grind option.",
       "SHIPPING": "That shipping service is unavailable. Please pick again.",
-      "UNKNOWN": "We could not start the payment. Try again in a moment."
-    }
+      "UNKNOWN": "We could not start the payment. Try again in a moment.",
+      "CONTACT": "Check your name, email, WhatsApp number and address."
+    },
+    "loadingRates": "Calculating shipping…",
+    "chooseShipping": "Choose a shipping service or a branch.",
+    "items": "Items"
   },
   "order": {
     "title": "Order",
@@ -126,7 +131,17 @@
     "tracking": "Tracking number",
     "items": "Items",
     "pickupAt": "Pick up at",
-    "notFound": "Order not found."
+    "notFound": "Order not found.",
+    "demoTitle": "DEMO payment",
+    "demoNote": "Midtrans is not connected yet, so this is a simulation. No money is charged. The buttons below send the same notification Midtrans would.",
+    "demoPay": "Simulate successful payment",
+    "demoExpire": "Simulate expiry",
+    "contact": "Contact",
+    "shipTo": "Ship to",
+    "shipping": "Shipping",
+    "number": "Order number",
+    "saveLink": "Keep the link to this page to check your order.",
+    "reviewNote": "Payment arrived after the order expired. Our team will contact you."
   },
   "account": {
     "login": "Sign in",

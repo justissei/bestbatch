@@ -46,7 +46,8 @@
     "readArticle": "Baca artikel",
     "allBranches": "Semua cabang",
     "price": "Harga",
-    "from": "Mulai"
+    "from": "Mulai",
+    "free": "Gratis"
   },
   "cart": {
     "title": "Keranjang",
@@ -108,8 +109,12 @@
       "OUT_OF_STOCK": "Stok tidak cukup untuk",
       "INVALID_GRIND": "Pilihan gilingan tidak valid.",
       "SHIPPING": "Layanan kirim tidak tersedia. Pilih lagi.",
-      "UNKNOWN": "Pembayaran belum bisa dibuat. Coba lagi sebentar."
-    }
+      "UNKNOWN": "Pembayaran belum bisa dibuat. Coba lagi sebentar.",
+      "CONTACT": "Periksa lagi nama, email, nomor WhatsApp, dan alamat."
+    },
+    "loadingRates": "Menghitung ongkir…",
+    "chooseShipping": "Pilih layanan kirim atau cabang.",
+    "items": "Barang"
   },
   "order": {
     "title": "Pesanan",
@@ -126,7 +131,17 @@
     "tracking": "Nomor resi",
     "items": "Barang",
     "pickupAt": "Ambil di",
-    "notFound": "Pesanan tidak ditemukan."
+    "notFound": "Pesanan tidak ditemukan.",
+    "demoTitle": "Pembayaran DEMO",
+    "demoNote": "Midtrans belum tersambung, jadi ini simulasi. Tidak ada uang yang ditarik. Tombol di bawah mengirim notifikasi yang sama seperti Midtrans.",
+    "demoPay": "Simulasikan bayar berhasil",
+    "demoExpire": "Simulasikan kedaluwarsa",
+    "contact": "Kontak",
+    "shipTo": "Dikirim ke",
+    "shipping": "Pengiriman",
+    "number": "Nomor pesanan",
+    "saveLink": "Simpan link halaman ini untuk cek status pesanan.",
+    "reviewNote": "Pembayaran masuk setelah pesanan kedaluwarsa. Tim kami akan menghubungi kamu."
   },
   "account": {
     "login": "Masuk",

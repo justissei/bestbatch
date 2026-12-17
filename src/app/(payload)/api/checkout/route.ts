@@ -29,7 +29,7 @@ export async function POST(req: Request) {
     )
     return NextResponse.json({ statusUrl: r.statusUrl, snapToken: r.snapToken || null, demo })
   } catch (e) {
-    if (e instanceof CartError || e instanceof OrderError) return NextResponse.json({ code: e.code }, { status: 400 })
+    if (e instanceof CartError || e instanceof OrderError) return NextResponse.json({ code: e.code, detail: 'detail' in e ? e.detail : undefined }, { status: 400 })
     payload.logger.error({ err: e }, 'checkout failed')
     return NextResponse.json({ code: 'UNKNOWN' }, { status: 500 })
   }

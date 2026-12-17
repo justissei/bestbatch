@@ -1,0 +1,6 @@
+.bar { display: flex; flex-wrap: wrap; gap: 20px 40px; padding-block: 24px; border-bottom: 1px solid var(--line); }
+.group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.label { font-size: .85rem; font-weight: 600; color: var(--grey-700); margin-right: 6px; }
+.chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; font-size: .92rem; background: var(--white); }
+.chip:hover { border-color: var(--ink); }
+.chip[aria-current='true'] { background: var(--ink); color: var(--white); border-color: var(--ink); }

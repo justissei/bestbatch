@@ -178,5 +178,76 @@
     "pastries": "Pastry",
     "menu": "Menu",
     "articles": "Jurnal"
+  },
+  "home": {
+    "heroCtaBeans": "Lihat biji kopi minggu ini",
+    "heroCtaBranches": "Cari cabang terdekat",
+    "logLabel": "Roast log",
+    "featuredTitle": "Disangrai minggu ini",
+    "pastryLabel": "Bake sheet",
+    "pastryTitle": "Keluar dari oven pagi ini",
+    "allPastry": "Semua pastry",
+    "linesLabel": "Satu brand",
+    "linesTitle": "Empat dapur, satu standar",
+    "branchesLabel": "Cabang",
+    "branchesTitle": "Tiga tempat untuk duduk sebentar",
+    "seeBranch": "Lihat cabang",
+    "storyLabel": "Filosofi",
+    "readStory": "Baca cerita kami",
+    "stampLabel": "Untuk pelanggan setia",
+    "b2bTitle": "Bawa Best Batch ke kafe, hotel, atau kantormu",
+    "b2bBody": "Biji kopi wholesale, suplai pastry harian, dan pesanan korporat dari roastery dan central kitchen yang sama.",
+    "b2bCta": "Ajukan kerja sama"
+  },
+  "locations": {
+    "title": "Lokasi",
+    "lead": "Tiga cabang di PIK 2 dan Jakarta Utara. Semua memakai biji dari roastery kami dan pastry dari dapur yang sama.",
+    "hours": "Jam buka",
+    "facilities": "Fasilitas",
+    "address": "Alamat",
+    "reserve": "Reservasi lewat WhatsApp",
+    "menuHere": "Menu di cabang ini",
+    "fullMenu": "Lihat menu lengkap",
+    "mapTitle": "Peta lokasi"
+  },
+  "menu": {
+    "title": "Menu",
+    "lead": "Harga dan ketersediaan bisa berbeda di tiap cabang. Pilih cabang untuk melihat yang tersedia.",
+    "branch": "Cabang",
+    "category": "Kategori",
+    "coffee": "Kopi",
+    "non-coffee": "Non-kopi",
+    "food": "Makanan",
+    "availableAt": "Tersedia di",
+    "soldOut": "Sedang habis",
+    "emptyFiltered": "Belum ada menu untuk pilihan ini. Coba cabang atau kategori lain."
+  },
+  "pastry": {
+    "title": "Artisan Pastry",
+    "lead": "Laminasi tiga hari, dipanggang setiap pagi di central kitchen, lalu diantar ke ketiga cabang.",
+    "featured": "Andalan",
+    "seasonal": "Edisi musiman",
+    "all": "Semua pastry",
+    "order": "Pesan lewat WhatsApp",
+    "indicative": "Mulai",
+    "cateringTitle": "Pesanan khusus dan catering",
+    "cateringBody": "Kue utuh, box pastry untuk rapat, atau meja pastry untuk acara. Kabari tanggal dan jumlahnya, tim kami membalas di WhatsApp.",
+    "cateringCta": "Tanya catering lewat WhatsApp"
+  },
+  "journal": {
+    "title": "Jurnal",
+    "lead": "Catatan dari roast log dan bake sheet: panduan seduh, cerita asal biji, dan kabar dari cabang."
+  },
+  "about": {
+    "title": "Tentang Best Batch",
+    "factsLabel": "Angka yang kami pegang",
+    "principlesLabel": "Yang kami jaga"
+  },
+  "contact": {
+    "title": "Kontak",
+    "lead": "Untuk pesanan online, pastry, catering, atau kerja sama. Tim kami membalas di jam kerja.",
+    "central": "Kontak pusat",
+    "branches": "Kontak cabang",
+    "formTitle": "Kirim pesan"
   }
 }

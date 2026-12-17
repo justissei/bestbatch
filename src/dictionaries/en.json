@@ -178,5 +178,76 @@
     "pastries": "Pastry",
     "menu": "Menu",
     "articles": "Journal"
+  },
+  "home": {
+    "heroCtaBeans": "See this week's beans",
+    "heroCtaBranches": "Find a branch",
+    "logLabel": "Roast log",
+    "featuredTitle": "Roasted this week",
+    "pastryLabel": "Bake sheet",
+    "pastryTitle": "Out of the oven this morning",
+    "allPastry": "All pastry",
+    "linesLabel": "One brand",
+    "linesTitle": "Four kitchens, one standard",
+    "branchesLabel": "Branches",
+    "branchesTitle": "Three places to sit a while",
+    "seeBranch": "See branch",
+    "storyLabel": "Philosophy",
+    "readStory": "Read our story",
+    "stampLabel": "For regulars",
+    "b2bTitle": "Bring Best Batch to your café, hotel or office",
+    "b2bBody": "Wholesale beans, daily pastry supply and corporate orders from the same roastery and central kitchen.",
+    "b2bCta": "Start a partnership enquiry"
+  },
+  "locations": {
+    "title": "Locations",
+    "lead": "Three branches in PIK 2 and North Jakarta, all serving beans from our roastery and pastry from the same kitchen.",
+    "hours": "Opening hours",
+    "facilities": "Facilities",
+    "address": "Address",
+    "reserve": "Reserve via WhatsApp",
+    "menuHere": "Menu at this branch",
+    "fullMenu": "See the full menu",
+    "mapTitle": "Location map"
+  },
+  "menu": {
+    "title": "Menu",
+    "lead": "Prices and availability differ by branch. Pick a branch to see what it serves.",
+    "branch": "Branch",
+    "category": "Category",
+    "coffee": "Coffee",
+    "non-coffee": "Non-coffee",
+    "food": "Food",
+    "availableAt": "Available at",
+    "soldOut": "Sold out today",
+    "emptyFiltered": "Nothing here for this filter. Try another branch or category."
+  },
+  "pastry": {
+    "title": "Artisan Pastry",
+    "lead": "Three-day lamination, baked every morning in our central kitchen and sent to all three branches.",
+    "featured": "Signatures",
+    "seasonal": "Seasonal",
+    "all": "All pastry",
+    "order": "Order via WhatsApp",
+    "indicative": "From",
+    "cateringTitle": "Custom orders and catering",
+    "cateringBody": "Whole cakes, pastry boxes for meetings, or a pastry table for events. Tell us the date and quantity and our team replies on WhatsApp.",
+    "cateringCta": "Ask about catering on WhatsApp"
+  },
+  "journal": {
+    "title": "Journal",
+    "lead": "Notes from the roast log and bake sheet: brew guides, origin stories and branch news."
+  },
+  "about": {
+    "title": "About Best Batch",
+    "factsLabel": "Numbers we hold to",
+    "principlesLabel": "What we protect"
+  },
+  "contact": {
+    "title": "Contact",
+    "lead": "For online orders, pastry, catering or partnerships. Our team replies during business hours.",
+    "central": "Head office",
+    "branches": "Branch contacts",
+    "formTitle": "Send a message"
   }
 }

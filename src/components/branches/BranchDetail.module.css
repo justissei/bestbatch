@@ -1,0 +1,9 @@
+.wrap { display: grid; gap: 40px; }
+@media (min-width: 960px) { .wrap { grid-template-columns: 1fr 1fr; gap: 64px; } }
+.facts { display: grid; gap: 28px; }
+.facts dt { font-size: .85rem; font-weight: 600; color: var(--grey-700); }
+.facts dd { margin: 6px 0 0; }
+.hours li { display: flex; justify-content: space-between; gap: 16px; padding-block: 8px; border-bottom: 1px solid var(--line); max-width: 420px; }
+.fac { display: flex; flex-wrap: wrap; gap: 8px; }
+.fac li { padding: 6px 12px; border: 1px solid var(--line); font-size: .9rem; }
+.map { width: 100%; aspect-ratio: 4 / 3; border: 0; background: var(--paper-2); }

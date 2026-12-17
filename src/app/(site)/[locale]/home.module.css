@@ -1,0 +1,31 @@
+.hero { display: grid; gap: 40px; padding-block: clamp(40px, 7vw, 96px) clamp(56px, 8vw, 104px); align-items: end; }
+.mark { font-size: clamp(3.4rem, 12vw, 9.5rem); line-height: .9; animation: rise .8s var(--ease) both; }
+.mark span { font-weight: 400; color: var(--grey-700); }
+.tagline { margin-top: 20px; font-family: var(--font-display); text-transform: uppercase; letter-spacing: .04em; font-size: clamp(1rem, 2vw, 1.3rem); color: var(--grey-900); }
+.intro { margin-top: 20px; max-width: 46ch; font-size: 1.12rem; }
+@media (min-width: 960px) { .hero { grid-template-columns: 7fr 5fr; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.split { display: grid; gap: 48px; }
+@media (min-width: 1000px) { .split { grid-template-columns: 1.15fr 1fr; gap: 72px; } }
+.pastries { display: grid; gap: 20px; grid-template-columns: 1fr 1fr; }
+.pastries li:first-child { grid-column: 1 / -1; }
+.pastries h3 { margin-top: 10px; font-size: 1.05rem; }
+
+.lines { counter-reset: line; }
+.line { display: grid; gap: 8px 40px; padding-block: 28px; border-top: 1px solid var(--line); grid-template-columns: 1fr; text-decoration: none; }
+.line:hover h3 { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.line::before { counter-increment: line; content: '0' counter(line); font-family: var(--font-display); font-size: 1.1rem; color: var(--grey-700); }
+@media (min-width: 900px) { .line { grid-template-columns: 80px minmax(0, 1fr) minmax(0, 1.3fr); align-items: baseline; } .line h3 { font-size: clamp(1.6rem, 3vw, 2.4rem); } }
+
+.quote { font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.1; text-transform: none; max-width: 22ch; }
+.quoteBy { margin-top: 16px; color: var(--grey-300); }
+.principles { display: grid; gap: 28px 48px; margin-top: 56px; grid-template-columns: 1fr; }
+.principles h3 { font-size: 1.15rem; }
+.principles p { margin-top: 8px; color: var(--grey-300); }
+@media (min-width: 760px) { .principles { grid-template-columns: 1fr 1fr; } }
+
+.stampCard { display: grid; gap: 24px; align-items: center; padding: clamp(28px, 5vw, 48px); border: 1px solid var(--ink); background: var(--white); }
+@media (min-width: 860px) { .stampCard { grid-template-columns: 1fr auto; } }
+.stampGrid { display: grid; grid-template-columns: repeat(5, 36px); gap: 8px; }
+.stampGrid span { width: 36px; height: 36px; border: 1px dashed var(--grey-300); border-radius: 50%; }

@@ -1,0 +1,15 @@
+.form { display: grid; gap: 16px; max-width: 440px; }
+.field { display: grid; gap: 6px; }
+.field label { font-size: .88rem; font-weight: 600; }
+.field input, .field textarea { min-height: 48px; padding: 12px 14px; border: 1px solid rgba(35,35,34,.4); border-radius: var(--radius); background: var(--white); font: inherit; color: var(--ink); }
+.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.hint { font-size: .85rem; color: var(--grey-700); }
+.msg { border: 1px solid var(--ink); padding: 12px 14px; background: var(--paper); }
+.links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 8px; font-size: .95rem; }
+.links a { min-height: 44px; display: inline-flex; align-items: center; }
+.stamp { border: 1px dashed rgba(35,35,34,.45); padding: 24px; background: var(--paper); color: var(--grey-700); cursor: not-allowed; }
+.dots { display: grid; grid-template-columns: repeat(5, 36px); gap: 10px; margin-top: 16px; }
+.dots span { width: 36px; height: 36px; border-radius: 50%; border: 1px dashed rgba(35,35,34,.35); }
+.addr { border-top: 1px solid var(--line); padding-block: 20px; display: grid; gap: 12px; }
+.addrGrid { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .addrGrid { grid-template-columns: 1fr 1fr; } .wide { grid-column: 1 / -1; } }

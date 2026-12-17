@@ -1,5 +1,6 @@
 import type { Access, CollectionConfig } from 'payload'
 import { isAdmin, isStaffUser } from '@/access'
+import { resetEmailHTML, verifyEmailHTML } from '@/emails/accountEmails'
 
 const selfOrStaff: Access = ({ req }) => {
   if (isStaffUser(req)) return true
@@ -12,7 +13,8 @@ export const Customers: CollectionConfig = {
   labels: { singular: 'Pelanggan', plural: 'Pelanggan' },
   admin: { useAsTitle: 'email', group: 'Penjualan', defaultColumns: ['email', 'name', 'phone', 'createdAt'] },
   auth: {
-    verify: true,
+    verify: { generateEmailSubject: () => 'Verifikasi email Best Batch / Verify your email', generateEmailHTML: verifyEmailHTML },
+    forgotPassword: { generateEmailSubject: () => 'Atur ulang password Best Batch / Reset your password', generateEmailHTML: resetEmailHTML },
     maxLoginAttempts: 5,
     lockTime: 10 * 60 * 1000,
     tokenExpiration: 60 * 60 * 24 * 30,

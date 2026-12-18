@@ -21,7 +21,10 @@ export const Customers: CollectionConfig = {
   labels: { singular: 'Customer', plural: 'Customers' },
   admin: { useAsTitle: 'email', group: 'Sales', defaultColumns: ['email', 'name', 'phone', 'createdAt'] },
   auth: {
-    verify: { generateEmailSubject: () => 'Verifikasi email Best Batch / Verify your email', generateEmailHTML: verifyEmailHTML },
+    // Off until Resend has a verified sending domain (it only mails the account owner before that). Set REQUIRE_EMAIL_VERIFY=true to turn on.
+    verify: process.env.REQUIRE_EMAIL_VERIFY === 'true'
+      ? { generateEmailSubject: () => 'Verifikasi email Best Batch / Verify your email', generateEmailHTML: verifyEmailHTML }
+      : false,
     forgotPassword: { generateEmailSubject: () => 'Atur ulang password Best Batch / Reset your password', generateEmailHTML: resetEmailHTML },
     maxLoginAttempts: 5,
     lockTime: 10 * 60 * 1000,

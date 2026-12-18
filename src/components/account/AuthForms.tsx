@@ -63,6 +63,7 @@ export function LoginForm({ locale, t }: P) {
 
 export function RegisterForm({ locale, t }: P) {
   const a = t.account
+  const router = useRouter()
   const [f, setF] = useState({ name: '', email: '', phone: '', password: '' })
   const [done, setDone] = useState(false)
   const { busy, msg, setMsg, run } = useSubmit()
@@ -70,7 +71,13 @@ export function RegisterForm({ locale, t }: P) {
   return (
     <form className={s.form} onSubmit={run(async () => {
       const r = await post('/api/customers', f)
-      if (r.ok) { setDone(true); return }
+      if (r.ok) {
+        // Without email verification the new account can sign in at once; with it, login is refused and we ask them to check email.
+        const login = await post('/api/customers/login', { email: f.email, password: f.password })
+        if (login.ok) { router.push(localizedPath(locale, '/account')); router.refresh(); return }
+        setDone(true)
+        return
+      }
       setMsg(/already|registered|unique/i.test(r.message) ? a.exists : t.common.error)
     })}>
       <Field id="name" label={t.checkout.name} autoComplete="name" value={f.name} onChange={(name) => setF({ ...f, name })} maxLength={120} />

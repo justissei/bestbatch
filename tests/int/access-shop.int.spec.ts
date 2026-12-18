@@ -36,7 +36,7 @@ beforeAll(async () => {
   productId = p.id
   await payload.create({ collection: 'products', data: { type: 'merch', name: 'Hidden', slug: 'hidden', active: false, variants: [{ label: 'One', price: 1, stock: 1, weightGrams: 1 }] } })
   const mk = async (email: string) => {
-    const c = await payload.create({ collection: 'customers', data: { email, password: 'test-password-1', name: email, _verified: true }, overrideAccess: true })
+    const c = await payload.create({ collection: 'customers', data: { email, password: 'test-password-1', name: email }, overrideAccess: true })
     return { id: c.id, collection: 'customers' as const }
   }
   custA = await mk('a@test.local')

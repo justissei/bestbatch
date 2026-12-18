@@ -17,6 +17,13 @@ let lenis: Lenis | null = null
  * Below-the-fold headings and list items rise in once, in reading order; the hero photo drifts slower than the page.
  * Nothing runs under prefers-reduced-motion, and content is visible without JS (only off-screen items are hidden, by JS).
  */
+/** Scroll to the top through Lenis when it runs, so the two never fight; native otherwise. */
+export function scrollToTop() {
+  if (lenis) return lenis.scrollTo(0)
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
+}
+
 export function Motion() {
   const path = usePathname()
 
@@ -28,9 +35,10 @@ export function Motion() {
     const raf = (t: number) => lenis?.raf(t * 1000)
     gsap.ticker.add(raf)
     gsap.ticker.lagSmoothing(0)
-    // The mobile menu locks the page with body overflow; pause smooth scroll while it is locked.
-    const lock = new MutationObserver(() => (document.body.style.overflow === 'hidden' ? lenis?.stop() : lenis?.start()))
-    lock.observe(document.body, { attributes: true, attributeFilter: ['style'] })
+    // The mobile menu locks the page with html overflow; pause smooth scroll while it is locked.
+    const root = document.documentElement
+    const lock = new MutationObserver(() => (root.style.overflow === 'hidden' ? lenis?.stop() : lenis?.start()))
+    lock.observe(root, { attributes: true, attributeFilter: ['style'] })
     return () => {
       lock.disconnect()
       gsap.ticker.remove(raf)

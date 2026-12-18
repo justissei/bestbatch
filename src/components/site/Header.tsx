@@ -13,10 +13,17 @@ type Props = { locale: Locale; t: Dict['nav']; tools?: React.ReactNode }
 
 export function Header({ locale, t, tools }: Props) {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
   const pathname = usePathname()
 
   useEffect(() => setOpen(false), [pathname])
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => {
@@ -25,17 +32,18 @@ export function Header({ locale, t, tools }: Props) {
       toggle.current?.focus()
     }
     document.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
+    // Lock on <html>, not <body>: an overflow on body turns it into a scroll box and the sticky header scrolls away.
+    document.documentElement.style.overflow = 'hidden'
     return () => {
       document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = ''
+      document.documentElement.style.overflow = ''
     }
   }, [open])
 
   const isCurrent = (path: string) => pathname?.startsWith(localizedPath(locale, path)) || undefined
 
   return (
-    <header className={s.header}>
+    <header className={s.header} data-scrolled={scrolled || undefined} data-open={open || undefined}>
       <div className={`container ${s.inner}`}>
         <Link href={localizedPath(locale, '/')} className={s.brand} aria-label="Best Batch">
           <Wordmark />

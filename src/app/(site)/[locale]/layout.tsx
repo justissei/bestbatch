@@ -4,6 +4,7 @@ import { Inter, JetBrains_Mono, Oswald } from 'next/font/google'
 import { getDictionary, isLocale, locales } from '@/lib/i18n'
 import { Header } from '@/components/site/Header'
 import { Footer } from '@/components/site/Footer'
+import { BackToTop } from '@/components/site/BackToTop'
 import Link from 'next/link'
 import { getSiteChrome } from '@/lib/content'
 import { localizedPath } from '@/lib/i18n'
@@ -58,6 +59,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <Header locale={locale} t={t.nav} tools={tools} />
           <main id="main">{children}</main>
           <Footer locale={locale} t={t} branches={chrome.branches} contact={chrome.contact} />
+          <BackToTop label={t.nav.backToTop} />
           <CartDrawer locale={locale} t={t} />
           <Motion />
         </CartProvider>

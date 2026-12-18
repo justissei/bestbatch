@@ -1,19 +1,37 @@
-.header { position: sticky; top: 0; z-index: 50; height: var(--nav-h); background: var(--white); border-bottom: 1px solid var(--line); }
+.header {
+  --nav-now: var(--nav-h);
+  position: sticky; top: 0; z-index: 50; height: var(--nav-now);
+  /* Margin keeps the header's flow height fixed while it shrinks, so the page never jumps. */
+  margin-bottom: calc(var(--nav-h) - var(--nav-now));
+  background: var(--white); border-bottom: 1px solid var(--line);
+  transition: height .3s var(--ease), margin .3s var(--ease), background-color .3s var(--ease);
+}
+/* The one glass surface on the site (antislop R-10): the bar floats over photography once the page moves. */
+.header[data-scrolled] { --nav-now: 56px; background: rgb(255 255 255 / .72); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .header[data-scrolled] { background: rgb(255 255 255 / .96); } }
+/* backdrop-filter makes the header the containing block for the fixed sheet inside it; drop it while the sheet is open. */
+.header[data-open] { background: var(--white); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.header[data-scrolled] .brand { font-size: 1rem; }
 .inner { height: 100%; display: flex; align-items: center; gap: 24px; }
-.brand { font-size: 1.1rem; text-decoration: none; margin-right: auto; display: inline-flex; min-height: 44px; align-items: center; }
+.brand { transition: font-size .3s var(--ease); font-size: 1.1rem; text-decoration: none; margin-right: auto; display: inline-flex; min-height: 44px; align-items: center; }
 .nav { display: none; }
 .nav ul { display: flex; gap: 4px; }
 .link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 0.92rem; font-weight: 500; text-decoration: none; color: var(--grey-900); }
 .link:hover, .link[aria-current='page'] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
 .tools { display: flex; align-items: center; gap: 4px; }
-.iconBtn { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; border-radius: var(--radius); position: relative; text-decoration: none; }
+.tools > a, .tools > button { border-radius: var(--radius); background: transparent; transition: background-color .15s var(--ease); }
+.tools > a:hover, .tools > button:hover, .tools > a:active, .tools > button:active { background: var(--grey-100); }
+.iconBtn { transition: background-color .15s var(--ease); width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; border-radius: var(--radius); position: relative; text-decoration: none; }
 .iconBtn:hover { background: var(--grey-100); }
 .burger { composes: iconBtn; }
 .lang { display: none; }
-.sheet { position: fixed; inset: var(--nav-h) 0 0 0; background: var(--white); z-index: 49; overflow-y: auto; padding: 24px var(--gutter) 48px; box-shadow: 0 24px 40px rgba(0,0,0,.08); }
+.sheet { position: fixed; inset: var(--nav-now) 0 0 0; background: var(--white); z-index: 49; overflow-y: auto; padding: 24px var(--gutter) 48px; box-shadow: 0 24px 40px rgba(0,0,0,.08); }
 .sheet ul { display: grid; }
-.sheetLink { display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid var(--line); font-family: var(--font-display); text-transform: uppercase; font-size: 1.6rem; text-decoration: none; }
+.sheetLink { transition: color .15s var(--ease), padding .2s var(--ease); display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid var(--line); font-family: var(--font-display); text-transform: uppercase; font-size: 1.6rem; text-decoration: none; }
 .sheetMinor { display: flex; align-items: center; min-height: 48px; text-decoration: none; color: var(--grey-900); }
+.sheetLink:active, .sheetMinor:active { color: var(--grey-700); }
+@media (hover: hover) { .sheetLink:hover { padding-left: 8px; } .sheetMinor:hover { text-decoration: underline; text-underline-offset: 4px; } }
+@media (prefers-reduced-motion: reduce) { .header, .brand, .sheetLink { transition: none; } }
 .sheetFoot { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; }
 @media (min-width: 1080px) {
   .nav { display: block; }

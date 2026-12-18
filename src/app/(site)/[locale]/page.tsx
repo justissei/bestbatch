@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { getDictionary, isLocale, localizedPath } from '@/lib/i18n'
 import { getBranches, getHome, getPastries, getProducts } from '@/lib/content'
 import { rupiah } from '@/lib/format'
+import { Magnetic } from '@/components/site/Magnetic'
 import { Button } from '@/components/site/Button'
 import { Photo } from '@/components/site/Photo'
 import { Stamp } from '@/components/site/Stamp'
@@ -44,8 +45,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <p className={s.tagline}>{t.meta.tagline}</p>
             {home.heroIntro && <p className={s.intro}>{home.heroIntro}</p>}
             <div className={p.actions}>
-              <Button href={path('/roastery')}>{t.home.heroCtaBeans}</Button>
-              <Button href={path('/locations')} variant="ghost">{t.home.heroCtaBranches}</Button>
+              <Magnetic><Button href={path('/roastery')}>{t.home.heroCtaBeans}</Button></Magnetic>
+              <Magnetic><Button href={path('/locations')} variant="ghost">{t.home.heroCtaBranches}</Button></Magnetic>
             </div>
           </div>
           <div data-parallax><Photo media={home.heroImage} alt="Best Batch" ratio="4 / 3" sizes="(min-width: 960px) 55vw, 100vw" priority placeholderLabel={ph} /></div>

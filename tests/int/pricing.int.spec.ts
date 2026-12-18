@@ -15,31 +15,29 @@ const variantStock = async (productId: number, variantId: string) =>
 beforeAll(async () => {
   payload = await getTestPayload()
   await resetDb(payload, ['orders', 'products'])
-  await payload.updateGlobal({ slug: 'site', data: { grindOptions: [{ value: 'whole-bean', label: 'Whole Bean' }, { value: 'espresso', label: 'Espresso' }] } })
   const b = await payload.create({
-    collection: 'products', locale: 'id',
+    collection: 'products',
     data: { type: 'beans', name: 'Toraja', slug: 'toraja', active: true, variants: [
       { label: '250 g', price: 158000, stock: 5, weightGrams: 300 },
       { label: '1 kg', price: 570000, stock: 1, weightGrams: 1100 },
     ] },
   })
   beans = { id: b.id, v250: b.variants![0].id!, v1k: b.variants![1].id! }
-  const m = await payload.create({ collection: 'products', locale: 'id', data: { type: 'merch', name: 'Mug', slug: 'mug', active: true, variants: [{ label: '300 ml', price: 88000, stock: 3, weightGrams: 500 }] } })
+  const m = await payload.create({ collection: 'products', data: { type: 'merch', name: 'Mug', slug: 'mug', active: true, variants: [{ label: '300 ml', price: 88000, stock: 3, weightGrams: 500 }] } })
   mug = { id: m.id, v: m.variants![0].id! }
-  const h = await payload.create({ collection: 'products', locale: 'id', data: { type: 'merch', name: 'Old', slug: 'old', active: false, variants: [{ label: 'x', price: 1, stock: 9, weightGrams: 1 }] } })
+  const h = await payload.create({ collection: 'products', data: { type: 'merch', name: 'Old', slug: 'old', active: false, variants: [{ label: 'x', price: 1, stock: 9, weightGrams: 1 }] } })
   hidden = { id: h.id, v: h.variants![0].id! }
 })
 
 describe('priceCart', () => {
   it('prices lines from the database and sums weight', async () => {
     const r = await priceCart(payload, [
-      { productId: beans.id, variantId: beans.v250, grind: 'espresso', qty: 2 },
-      { productId: mug.id, variantId: mug.v, grind: 'espresso', qty: 1 },
+      { productId: beans.id, variantId: beans.v250, qty: 2 },
+      { productId: mug.id, variantId: mug.v, qty: 1 },
     ], 'id')
     expect(r.subtotal).toBe(2 * 158000 + 88000)
     expect(r.weightGrams).toBe(2 * 300 + 500)
-    expect(r.items[0]).toMatchObject({ name: 'Toraja', variantLabel: '250 g', grind: 'espresso', unitPrice: 158000, qty: 2, lineTotal: 316000 })
-    expect(r.items[1].grind).toBeUndefined() // grind ignored for merch
+    expect(r.items[0]).toMatchObject({ name: 'Toraja', variantLabel: '250 g', unitPrice: 158000, qty: 2, lineTotal: 316000 })
   })
 
   const bad: [string, () => unknown, CartError['code']][] = [
@@ -51,7 +49,6 @@ describe('priceCart', () => {
     ['unknown variant', () => [{ productId: beans.id, variantId: 'nope', qty: 1 }], 'NOT_FOUND'],
     ['unknown product', () => [{ productId: 999999, variantId: 'x', qty: 1 }], 'NOT_FOUND'],
     ['inactive product', () => [{ productId: hidden.id, variantId: hidden.v, qty: 1 }], 'INACTIVE'],
-    ['bad grind', () => [{ productId: beans.id, variantId: beans.v250, grind: 'turkish', qty: 1 }], 'INVALID_GRIND'],
     ['more than stock', () => [{ productId: beans.id, variantId: beans.v1k, qty: 2 }], 'OUT_OF_STOCK'],
     ['not an array', () => 'oops', 'EMPTY'],
   ]

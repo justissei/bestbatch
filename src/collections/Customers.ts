@@ -18,8 +18,8 @@ const guardVerified: CollectionBeforeChangeHook = ({ data, req, originalDoc }) =
 export const Customers: CollectionConfig = {
   slug: 'customers',
   hooks: { beforeChange: [guardVerified] },
-  labels: { singular: 'Pelanggan', plural: 'Pelanggan' },
-  admin: { useAsTitle: 'email', group: 'Penjualan', defaultColumns: ['email', 'name', 'phone', 'createdAt'] },
+  labels: { singular: 'Customer', plural: 'Customers' },
+  admin: { useAsTitle: 'email', group: 'Sales', defaultColumns: ['email', 'name', 'phone', 'createdAt'] },
   auth: {
     verify: { generateEmailSubject: () => 'Verifikasi email Best Batch / Verify your email', generateEmailHTML: verifyEmailHTML },
     forgotPassword: { generateEmailSubject: () => 'Atur ulang password Best Batch / Reset your password', generateEmailHTML: resetEmailHTML },

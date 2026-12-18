@@ -3,6 +3,7 @@ import { pageContext } from '@/lib/page'
 import { pageMetadata } from '@/lib/seo'
 import { getAbout, getHome } from '@/lib/content'
 import { Photo } from '@/components/site/Photo'
+import { Facts } from '@/components/site/Facts'
 import p from '@/components/site/page.module.css'
 
 type Props = { params: Promise<{ locale: string }> }
@@ -38,21 +39,7 @@ export default async function AboutPage({ params }: Props) {
           </div>
         </section>
       ))}
-      {!!about.facts?.length && (
-        <section className={`${p.section} ${p.ink}`}>
-          <div className={`container ${p.log}`}>
-            <p className={p.logLabel}>{t.about.factsLabel}</p>
-            <dl style={{ display: 'grid', gap: 32, gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
-              {about.facts.map((f) => (
-                <div key={f.id}>
-                  <dt style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.8rem, 6vw, 4.5rem)', lineHeight: 1 }}>{f.value}</dt>
-                  <dd style={{ margin: '10px 0 0', color: 'var(--grey-300)' }}>{f.label}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-      )}
+      {!!about.facts?.length && <Facts label={t.about.factsLabel} facts={about.facts} />}
       {!!home.principles?.length && (
         <section className={p.section}>
           <div className={`container ${p.log}`}>

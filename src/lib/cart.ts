@@ -1,4 +1,4 @@
-export type CartLine = { productId: number; variantId: string; grind?: string; qty: number }
+export type CartLine = { productId: number; variantId: string; qty: number }
 export type CartAction =
   | { type: 'add'; line: CartLine }
   | { type: 'setQty'; key: string; qty: number }
@@ -8,7 +8,7 @@ export type CartAction =
 export const MAX_QTY = 99
 export const CART_STORAGE_KEY = 'bb-cart-v1'
 
-export const lineKey = (l: Pick<CartLine, 'productId' | 'variantId' | 'grind'>) => `${l.productId}:${l.variantId}:${l.grind ?? ''}`
+export const lineKey = (l: Pick<CartLine, 'productId' | 'variantId'>) => `${l.productId}:${l.variantId}`
 const clamp = (n: number) => Math.max(0, Math.min(MAX_QTY, Math.floor(n)))
 
 export function cartReducer(lines: CartLine[], action: CartAction): CartLine[] {
@@ -35,7 +35,7 @@ export function parseStoredCart(raw: string | null): CartLine[] {
     if (!Array.isArray(data)) return []
     return data
       .filter((l) => Number.isInteger(l?.productId) && typeof l?.variantId === 'string' && Number.isInteger(l?.qty))
-      .map((l) => ({ productId: l.productId, variantId: l.variantId, grind: typeof l.grind === 'string' ? l.grind : undefined, qty: clamp(l.qty) }))
+      .map((l) => ({ productId: l.productId, variantId: l.variantId, qty: clamp(l.qty) }))
       .filter((l) => l.qty > 0)
   } catch {
     return []

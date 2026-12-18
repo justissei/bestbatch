@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { pageContext } from '@/lib/page'
 import { jsonLd, pageMetadata, productJsonLd } from '@/lib/seo'
 import { localizedPath } from '@/lib/i18n'
-import { getProduct, getSite } from '@/lib/content'
+import { getProduct } from '@/lib/content'
 import { shortDate } from '@/lib/format'
 import { AddToCart } from '@/components/shop/AddToCart'
 import { Photo } from '@/components/site/Photo'
@@ -21,9 +21,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const { locale, t } = await pageContext(params)
-  const [product, site] = await Promise.all([getProduct(locale, (await params).slug), getSite(locale)])
+  const product = await getProduct(locale, (await params).slug)
   if (!product) notFound()
-  const grinds = (site.grindOptions ?? []).map((g) => ({ value: g.value, label: g.label ?? g.value, description: g.description ?? undefined }))
   const facts = product.type === 'beans'
     ? ([
         [t.product.origin, product.origin],
@@ -61,7 +60,7 @@ export default async function ProductPage({ params }: Props) {
               ))}
             </dl>
           )}
-          <AddToCart product={{ id: product.id, type: product.type, variants: product.variants }} grinds={grinds} t={t} />
+          <AddToCart product={{ id: product.id, variants: product.variants }} t={t} />
         </div>
       </div>
     </section>

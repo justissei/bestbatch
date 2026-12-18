@@ -37,8 +37,8 @@ const releaseOnManualCancel: CollectionAfterChangeHook = async ({ doc, previousD
 export const Orders: CollectionConfig = {
   slug: 'orders',
   hooks: { beforeChange: [noManualPaid], afterChange: [releaseOnManualCancel] },
-  labels: { singular: 'Pesanan', plural: 'Pesanan' },
-  admin: { useAsTitle: 'number', group: 'Penjualan', defaultColumns: ['number', 'status', 'total', 'fulfilment', 'createdAt'] },
+  labels: { singular: 'Order', plural: 'Orders' },
+  admin: { useAsTitle: 'number', group: 'Sales', defaultColumns: ['number', 'status', 'total', 'fulfilment', 'createdAt'] },
   access: {
     read: ({ req }) => {
       if (isStaffUser(req)) return true
@@ -71,8 +71,8 @@ export const Orders: CollectionConfig = {
       required: true,
       access: locked,
       options: [
-        { label: 'Dikirim', value: 'delivery' },
-        { label: 'Ambil di cabang', value: 'pickup' },
+        { label: 'Delivery', value: 'delivery' },
+        { label: 'Pickup at branch', value: 'pickup' },
       ],
     },
     { name: 'pickupBranch', type: 'relationship', relationTo: 'branches', access: locked },
@@ -99,7 +99,6 @@ export const Orders: CollectionConfig = {
         { name: 'variantId', type: 'text', required: true },
         { name: 'name', type: 'text', required: true },
         { name: 'variantLabel', type: 'text', required: true },
-        { name: 'grind', type: 'text' },
         { name: 'unitPrice', type: 'number', required: true },
         { name: 'qty', type: 'number', required: true },
         { name: 'lineTotal', type: 'number', required: true },
@@ -117,17 +116,17 @@ export const Orders: CollectionConfig = {
       index: true,
       admin: { position: 'sidebar' },
       options: [
-        { label: 'Menunggu pembayaran', value: 'pending' },
-        { label: 'Dibayar', value: 'paid' },
-        { label: 'Dikirim / siap diambil', value: 'shipped' },
-        { label: 'Selesai', value: 'completed' },
-        { label: 'Kedaluwarsa', value: 'expired' },
-        { label: 'Dibatalkan', value: 'cancelled' },
-        { label: 'Dana dikembalikan', value: 'refunded' },
+        { label: 'Awaiting payment', value: 'pending' },
+        { label: 'Paid', value: 'paid' },
+        { label: 'Shipped / ready for pickup', value: 'shipped' },
+        { label: 'Completed', value: 'completed' },
+        { label: 'Expired', value: 'expired' },
+        { label: 'Cancelled', value: 'cancelled' },
+        { label: 'Refunded', value: 'refunded' },
       ],
     },
     { name: 'trackingNumber', type: 'text', admin: { position: 'sidebar' } },
-    { name: 'needsReview', type: 'checkbox', defaultValue: false, admin: { position: 'sidebar', description: 'Pembayaran masuk setelah pesanan kedaluwarsa, atau ditandai fraud challenge.' } },
+    { name: 'needsReview', type: 'checkbox', defaultValue: false, admin: { position: 'sidebar', description: 'Payment arrived after the order expired, or was flagged as a fraud challenge.' } },
     { name: 'stockHeld', type: 'checkbox', defaultValue: false, access: locked, admin: { position: 'sidebar', readOnly: true } },
     {
       name: 'payment',

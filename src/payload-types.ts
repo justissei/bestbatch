@@ -105,7 +105,7 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('id' | 'en') | ('id' | 'en')[];
+  fallbackLocale: null;
   globals: {
     site: Site;
     'home-page': HomePage;
@@ -116,7 +116,7 @@ export interface Config {
     'home-page': HomePageSelect<false> | HomePageSelect<true>;
     'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
   };
-  locale: 'id' | 'en';
+  locale: null;
   widgets: {
     collections: CollectionsWidget;
   };
@@ -269,7 +269,6 @@ export interface Order {
     variantId: string;
     name: string;
     variantLabel: string;
-    grind?: string | null;
     unitPrice: number;
     qty: number;
     lineTotal: number;
@@ -282,7 +281,7 @@ export interface Order {
   status: 'pending' | 'paid' | 'shipped' | 'completed' | 'expired' | 'cancelled' | 'refunded';
   trackingNumber?: string | null;
   /**
-   * Pembayaran masuk setelah pesanan kedaluwarsa, atau ditandai fraud challenge.
+   * Payment arrived after the order expired, or was flagged as a fraud challenge.
    */
   needsReview?: boolean | null;
   stockHeld?: boolean | null;
@@ -306,36 +305,54 @@ export interface Order {
 export interface Branch {
   id: number;
   name: string;
+  /**
+   * The web address: /locations/<slug>.
+   */
   slug: string;
+  /**
+   * Lower numbers show first.
+   */
   order?: number | null;
-  address?: string | null;
+  address: string;
   postalCode?: string | null;
   /**
-   * Link Google Maps untuk tombol "Buka di Google Maps".
+   * Google Maps link for the "Open in Google Maps" button.
    */
   mapsUrl?: string | null;
   /**
-   * URL embed (Bagikan → Sematkan peta → ambil src).
+   * Embed URL (Share → Embed a map → copy the src).
    */
   mapsEmbedUrl?: string | null;
   /**
-   * Format 62812xxxx
+   * Format: 62812xxxx
    */
   whatsapp: string;
   hours?:
     | {
-        label?: string | null;
+        label: string;
+        /**
+         * Optional. Left empty, the English site shows the Indonesian text.
+         */
+        labelEn?: string | null;
         time: string;
         id?: string | null;
       }[]
     | null;
   facilities?:
     | {
-        label?: string | null;
+        label: string;
+        /**
+         * Optional. Left empty, the English site shows the Indonesian text.
+         */
+        labelEn?: string | null;
         id?: string | null;
       }[]
     | null;
   note?: string | null;
+  /**
+   * Optional. Left empty, the English site shows the Indonesian text.
+   */
+  noteEn?: string | null;
   image?: (number | null) | Media;
   active?: boolean | null;
   updatedAt: string;
@@ -347,7 +364,10 @@ export interface Branch {
  */
 export interface Media {
   id: number;
-  alt?: string | null;
+  /**
+   * Describe the photo in a few words, for screen readers and search.
+   */
+  alt: string;
   _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -394,43 +414,69 @@ export interface Media {
 export interface Product {
   id: number;
   type: 'beans' | 'merch';
-  name?: string | null;
+  /**
+   * Same name on both language sites.
+   */
+  name: string;
+  /**
+   * The web address: /shop/<slug>. Lowercase words with dashes, e.g. kerinci-natural. Changing it breaks old links.
+   */
   slug: string;
   description?: string | null;
+  /**
+   * Optional. Left empty, the English site shows the Indonesian text.
+   */
+  descriptionEn?: string | null;
   images?: (number | Media)[] | null;
   /**
-   * Disematkan paling atas di "Roast log" Home. Tanpa centang, biji aktif tetap tampil, urut tanggal sangrai terbaru (maks. 4).
+   * Pinned to the top of the "Roast log" on Home. Unticked active beans still show there, newest roast first (max 4).
    */
   featured?: boolean | null;
+  /**
+   * Untick to hide it from the shop without deleting it.
+   */
   active?: boolean | null;
+  /**
+   * Lower numbers show first.
+   */
   order?: number | null;
   /**
-   * Beans: per berat (250g, 500g, 1kg). Merch: per ukuran.
+   * Beans: one per weight (250 g, 500 g, 1 kg). Merch: one per size.
    */
   variants: {
-    label?: string | null;
+    label: string;
     price: number;
     /**
-     * Stok saat ini. Ubah lewat "Tambah/kurangi stok".
+     * Units on hand. Type the real count; each paid order lowers it.
      */
     stock: number;
     /**
-     * Tambah/kurangi stok: isi +10 setelah restock, -2 untuk barang rusak. Kembali ke 0 setelah disimpan.
-     */
-    stockAdjust?: number | null;
-    /**
-     * Berat kirim termasuk kemasan.
+     * Shipping weight in grams, packaging included.
      */
     weightGrams: number;
     id?: string | null;
   }[];
+  /**
+   * Region, e.g. Kerinci, Jambi.
+   */
   origin?: string | null;
   process?: string | null;
   /**
-   * Pisahkan dengan koma.
+   * Optional. Left empty, the English site shows the Indonesian text.
+   */
+  processEn?: string | null;
+  /**
+   * Separate with commas.
    */
   tastingNotes?: string | null;
+  /**
+   * Optional. Left empty, the English site shows the Indonesian text.
+   */
+  tastingNotesEn?: string | null;
   roastProfile?: ('light' | 'medium' | 'medium-dark' | 'dark') | null;
+  /**
+   * Roast batch code printed on the bag, e.g. BB-0412. Lets a customer trace the bag to its roast.
+   */
   lot?: string | null;
   roastDate?: string | null;
   updatedAt: string;
@@ -442,13 +488,20 @@ export interface Product {
  */
 export interface MenuItem {
   id: number;
-  name?: string | null;
+  /**
+   * Same name on both language sites.
+   */
+  name: string;
   category: 'coffee' | 'non-coffee' | 'food';
   description?: string | null;
+  /**
+   * Optional. Left empty, the English site shows the Indonesian text.
+   */
+  descriptionEn?: string | null;
   price: number;
   image?: (number | null) | Media;
   /**
-   * Cabang yang menyediakan menu ini.
+   * Branches that serve this item.
    */
   branches?: (number | Branch)[] | null;
   available?: boolean | null;
@@ -462,14 +515,24 @@ export interface MenuItem {
  */
 export interface Pastry {
   id: number;
-  name?: string | null;
+  /**
+   * Same name on both language sites.
+   */
+  name: string;
+  /**
+   * Short id, lowercase words with dashes.
+   */
   slug: string;
   description?: string | null;
+  /**
+   * Optional. Left empty, the English site shows the Indonesian text.
+   */
+  descriptionEn?: string | null;
   image?: (number | null) | Media;
   featured?: boolean | null;
   seasonal?: boolean | null;
   /**
-   * Opsional. Harga perkiraan per pcs.
+   * Optional. Approximate price per piece.
    */
   indicativePrice?: number | null;
   order?: number | null;
@@ -482,11 +545,39 @@ export interface Pastry {
  */
 export interface Article {
   id: number;
-  title?: string | null;
+  /**
+   * Same title on both language sites.
+   */
+  title: string;
+  /**
+   * The web address: /journal/<slug>. Lowercase words with dashes.
+   */
   slug: string;
   excerpt?: string | null;
+  /**
+   * Optional. Left empty, the English site shows the Indonesian text.
+   */
+  excerptEn?: string | null;
   cover?: (number | null) | Media;
   body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Optional. Left empty, the English site shows the Indonesian text.
+   */
+  bodyEn?: {
     root: {
       type: string;
       children: {
@@ -520,9 +611,31 @@ export interface Article {
  */
 export interface Page {
   id: number;
-  title?: string | null;
+  title: string;
+  /**
+   * Optional. Left empty, the English site shows the Indonesian text.
+   */
+  titleEn?: string | null;
   slug: 'terms' | 'refund' | 'privacy';
   body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * Optional. Left empty, the English site shows the Indonesian text.
+   */
+  bodyEn?: {
     root: {
       type: string;
       children: {
@@ -792,7 +905,6 @@ export interface OrdersSelect<T extends boolean = true> {
         variantId?: T;
         name?: T;
         variantLabel?: T;
-        grind?: T;
         unitPrice?: T;
         qty?: T;
         lineTotal?: T;
@@ -830,6 +942,7 @@ export interface ProductsSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   description?: T;
+  descriptionEn?: T;
   images?: T;
   featured?: T;
   active?: T;
@@ -840,13 +953,14 @@ export interface ProductsSelect<T extends boolean = true> {
         label?: T;
         price?: T;
         stock?: T;
-        stockAdjust?: T;
         weightGrams?: T;
         id?: T;
       };
   origin?: T;
   process?: T;
+  processEn?: T;
   tastingNotes?: T;
+  tastingNotesEn?: T;
   roastProfile?: T;
   lot?: T;
   roastDate?: T;
@@ -923,6 +1037,7 @@ export interface BranchesSelect<T extends boolean = true> {
     | T
     | {
         label?: T;
+        labelEn?: T;
         time?: T;
         id?: T;
       };
@@ -930,9 +1045,11 @@ export interface BranchesSelect<T extends boolean = true> {
     | T
     | {
         label?: T;
+        labelEn?: T;
         id?: T;
       };
   note?: T;
+  noteEn?: T;
   image?: T;
   active?: T;
   updatedAt?: T;
@@ -946,6 +1063,7 @@ export interface MenuItemsSelect<T extends boolean = true> {
   name?: T;
   category?: T;
   description?: T;
+  descriptionEn?: T;
   price?: T;
   image?: T;
   branches?: T;
@@ -962,6 +1080,7 @@ export interface PastriesSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
   description?: T;
+  descriptionEn?: T;
   image?: T;
   featured?: T;
   seasonal?: T;
@@ -978,8 +1097,10 @@ export interface ArticlesSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   excerpt?: T;
+  excerptEn?: T;
   cover?: T;
   body?: T;
+  bodyEn?: T;
   publishedAt?: T;
   meta?:
     | T
@@ -998,8 +1119,10 @@ export interface ArticlesSelect<T extends boolean = true> {
  */
 export interface PagesSelect<T extends boolean = true> {
   title?: T;
+  titleEn?: T;
   slug?: T;
   body?: T;
+  bodyEn?: T;
   meta?:
     | T
     | {
@@ -1075,7 +1198,7 @@ export interface Site {
     email?: string | null;
     phone?: string | null;
     /**
-     * WhatsApp pusat (pastry, catering, B2B). Format 62812xxxx
+     * Head-office WhatsApp (pastry, catering, B2B). Format: 62812xxxx
      */
     whatsapp?: string | null;
     address?: string | null;
@@ -1083,18 +1206,7 @@ export interface Site {
     tiktok?: string | null;
   };
   /**
-   * Pilihan gilingan biji kopi (bahasa barista). Urutan = urutan tampil.
-   */
-  grindOptions?:
-    | {
-        value: string;
-        label?: string | null;
-        description?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  /**
-   * Kode kurir Biteship dipisah koma.
+   * Biteship courier codes, comma separated.
    */
   shippingCouriers?: string | null;
   updatedAt?: string | null;
@@ -1107,27 +1219,62 @@ export interface Site {
 export interface HomePage {
   id: number;
   heroIntro?: string | null;
+  /**
+   * Optional. Left empty, the English site shows the Indonesian text.
+   */
+  heroIntroEn?: string | null;
   heroImage?: (number | null) | Media;
   storyTitle?: string | null;
+  /**
+   * Optional. Left empty, the English site shows the Indonesian text.
+   */
+  storyTitleEn?: string | null;
   storyBody?: string | null;
+  /**
+   * Optional. Left empty, the English site shows the Indonesian text.
+   */
+  storyBodyEn?: string | null;
   quote?: string | null;
+  /**
+   * Optional. Left empty, the English site shows the Indonesian text.
+   */
+  quoteEn?: string | null;
+  /**
+   * Who said it.
+   */
   quoteBy?: string | null;
   principles?:
     | {
-        title?: string | null;
+        title: string;
+        /**
+         * Optional. Left empty, the English site shows the Indonesian text.
+         */
+        titleEn?: string | null;
         body?: string | null;
+        /**
+         * Optional. Left empty, the English site shows the Indonesian text.
+         */
+        bodyEn?: string | null;
         id?: string | null;
       }[]
     | null;
   /**
-   * Lini bisnis (cafés, roastery, pastry, central kitchen).
+   * Business lines (cafés, roastery, pastry, central kitchen).
    */
   businessLines?:
     | {
-        title?: string | null;
+        title: string;
+        /**
+         * Optional. Left empty, the English site shows the Indonesian text.
+         */
+        titleEn?: string | null;
         body?: string | null;
         /**
-         * Path tanpa bahasa, mis. /roastery
+         * Optional. Left empty, the English site shows the Indonesian text.
+         */
+        bodyEn?: string | null;
+        /**
+         * Path without the language, e.g. /roastery
          */
         link?: string | null;
         image?: (number | null) | Media;
@@ -1144,22 +1291,42 @@ export interface HomePage {
 export interface AboutPage {
   id: number;
   intro?: string | null;
+  /**
+   * Optional. Left empty, the English site shows the Indonesian text.
+   */
+  introEn?: string | null;
   chapters?:
     | {
         label?: string | null;
-        title?: string | null;
+        /**
+         * Optional. Left empty, the English site shows the Indonesian text.
+         */
+        labelEn?: string | null;
+        title: string;
+        /**
+         * Optional. Left empty, the English site shows the Indonesian text.
+         */
+        titleEn?: string | null;
         body?: string | null;
+        /**
+         * Optional. Left empty, the English site shows the Indonesian text.
+         */
+        bodyEn?: string | null;
         image?: (number | null) | Media;
         id?: string | null;
       }[]
     | null;
   /**
-   * Hanya angka yang benar dan bisa dipertanggungjawabkan.
+   * Shown on About and Business. Only real numbers you can back up. The number counts up on screen, e.g. "12 kg", "24h", "5+".
    */
   facts?:
     | {
         value: string;
-        label?: string | null;
+        label: string;
+        /**
+         * Optional. Left empty, the English site shows the Indonesian text.
+         */
+        labelEn?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -1181,14 +1348,6 @@ export interface SiteSelect<T extends boolean = true> {
         instagram?: T;
         tiktok?: T;
       };
-  grindOptions?:
-    | T
-    | {
-        value?: T;
-        label?: T;
-        description?: T;
-        id?: T;
-      };
   shippingCouriers?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1200,23 +1359,31 @@ export interface SiteSelect<T extends boolean = true> {
  */
 export interface HomePageSelect<T extends boolean = true> {
   heroIntro?: T;
+  heroIntroEn?: T;
   heroImage?: T;
   storyTitle?: T;
+  storyTitleEn?: T;
   storyBody?: T;
+  storyBodyEn?: T;
   quote?: T;
+  quoteEn?: T;
   quoteBy?: T;
   principles?:
     | T
     | {
         title?: T;
+        titleEn?: T;
         body?: T;
+        bodyEn?: T;
         id?: T;
       };
   businessLines?:
     | T
     | {
         title?: T;
+        titleEn?: T;
         body?: T;
+        bodyEn?: T;
         link?: T;
         image?: T;
         id?: T;
@@ -1231,12 +1398,16 @@ export interface HomePageSelect<T extends boolean = true> {
  */
 export interface AboutPageSelect<T extends boolean = true> {
   intro?: T;
+  introEn?: T;
   chapters?:
     | T
     | {
         label?: T;
+        labelEn?: T;
         title?: T;
+        titleEn?: T;
         body?: T;
+        bodyEn?: T;
         image?: T;
         id?: T;
       };
@@ -1245,6 +1416,7 @@ export interface AboutPageSelect<T extends boolean = true> {
     | {
         value?: T;
         label?: T;
+        labelEn?: T;
         id?: T;
       };
   updatedAt?: T;

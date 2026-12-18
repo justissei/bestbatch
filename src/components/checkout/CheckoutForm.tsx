@@ -17,7 +17,6 @@ type SavedAddress = Address & { label?: string | null; isPrimary?: boolean | nul
 type Props = {
   locale: Locale
   t: Dict
-  grindLabels: Record<string, string>
   customer: { name: string; email: string; phone: string; addresses: SavedAddress[] } | null
   midtrans: { clientKey: string; production: boolean }
 }
@@ -38,7 +37,7 @@ function Field({ id, label, value, onChange, type = 'text', autoComplete, wide, 
   )
 }
 
-export function CheckoutForm({ locale, t, grindLabels, customer, midtrans }: Props) {
+export function CheckoutForm({ locale, t, customer, midtrans }: Props) {
   const router = useRouter()
   const { lines, ready, clear } = useCart()
   const c = t.checkout
@@ -78,8 +77,8 @@ export function CheckoutForm({ locale, t, grindLabels, customer, midtrans }: Pro
   const summary = useMemo(() => lines.map((l) => {
     const p = products.products.get(l.productId)
     const v = p?.variants?.find((x) => x.id === l.variantId)
-    return { key: lineKey(l), name: p?.name ?? '…', sub: [v?.label, l.grind && grindLabels[l.grind]].filter(Boolean).join(' · '), qty: l.qty, total: v ? v.price * l.qty : 0 }
-  }), [lines, products.products, grindLabels])
+    return { key: lineKey(l), name: p?.name ?? '…', sub: v?.label ?? '', qty: l.qty, total: v ? v.price * l.qty : 0 }
+  }), [lines, products.products])
 
   if (!ready) return <p className={s.note} role="status">{t.common.loading}</p>
   if (lines.length === 0) {

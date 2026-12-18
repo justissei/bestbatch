@@ -7,21 +7,18 @@ import { Button } from '@/components/site/Button'
 import { useCart } from './CartProvider'
 import s from './AddToCart.module.css'
 
-type Grind = { value: string; label: string; description?: string | null }
-type Props = { product: Pick<Product, 'id' | 'type' | 'variants'>; grinds: Grind[]; t: Dict }
+type Props = { product: Pick<Product, 'id' | 'variants'>; t: Dict }
 
-export function AddToCart({ product, grinds, t }: Props) {
+export function AddToCart({ product, t }: Props) {
   const { add } = useCart()
   const variants = product.variants ?? []
   const firstInStock = variants.find((v) => v.stock > 0) ?? variants[0]
   const [variantId, setVariantId] = useState(firstInStock?.id ?? '')
-  const [grind, setGrind] = useState(grinds[0]?.value ?? '')
   const variant = variants.find((v) => v.id === variantId)
   const soldOut = !variant || variant.stock <= 0
-  const isBeans = product.type === 'beans'
 
   return (
-    <form className={s.form} onSubmit={(e) => { e.preventDefault(); if (!soldOut && variant?.id) add({ productId: product.id, variantId: variant.id, grind: isBeans ? grind : undefined, qty: 1 }) }}>
+    <form className={s.form} onSubmit={(e) => { e.preventDefault(); if (!soldOut && variant?.id) add({ productId: product.id, variantId: variant.id, qty: 1 }) }}>
       {variants.length > 1 && (
         <fieldset>
           <legend className={s.legend}>{t.product.variant}</legend>
@@ -33,20 +30,6 @@ export function AddToCart({ product, grinds, t }: Props) {
               </label>
             ))}
           </div>
-        </fieldset>
-      )}
-      {isBeans && grinds.length > 0 && (
-        <fieldset>
-          <legend className={s.legend}>{t.product.grind}</legend>
-          <div className={s.options}>
-            {grinds.map((g) => (
-              <label key={g.value} className={s.opt}>
-                <input type="radio" name="grind" value={g.value} checked={g.value === grind} onChange={() => setGrind(g.value)} />
-                <span>{g.label}{g.description && <small>{g.description}</small>}</span>
-              </label>
-            ))}
-          </div>
-          <p className={s.help}>{t.product.grindHelp}</p>
         </fieldset>
       )}
       <div className={s.buy}>

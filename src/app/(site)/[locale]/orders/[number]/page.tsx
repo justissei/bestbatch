@@ -5,7 +5,6 @@ import type { Branch } from '@/payload-types'
 import { pageContext } from '@/lib/page'
 import { payload } from '@/lib/payload'
 import { getCurrentCustomer } from '@/lib/customer'
-import { getSite } from '@/lib/content'
 import { rupiah, shortDate } from '@/lib/format'
 import { Stamp } from '@/components/site/Stamp'
 import { PendingPayment } from '@/components/checkout/PendingPayment'
@@ -36,8 +35,6 @@ export default async function OrderPage({ params, searchParams }: Props) {
   if (!allowed) notFound()
 
   const o = t.order
-  const site = await getSite(locale)
-  const grind = (v: string) => site.grindOptions?.find((g) => g.value === v)?.label ?? v
   const branch = order.pickupBranch as Branch | null
   return (
     <>
@@ -60,7 +57,7 @@ export default async function OrderPage({ params, searchParams }: Props) {
             <ul className={p.rows} style={{ marginTop: 8 }}>
               {(order.items ?? []).map((i) => (
                 <li key={i.id} className={p.row} style={{ gridTemplateColumns: '1fr auto', paddingBlock: 14 }}>
-                  <span>{i.name} · {i.variantLabel}{i.grind ? ` · ${grind(i.grind)}` : ''} × {i.qty}</span>
+                  <span>{i.name} · {i.variantLabel} × {i.qty}</span>
                   <span className={p.price}>{rupiah(i.lineTotal)}</span>
                 </li>
               ))}

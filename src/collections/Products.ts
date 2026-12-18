@@ -1,78 +1,79 @@
 import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
-import type { CollectionBeforeChangeHook, CollectionConfig } from 'payload'
-import { isAdmin, isAdminFieldLevel, isStaffUser } from '@/access'
-import { requiredInDefaultLocale } from '@/fields/requiredInDefaultLocale'
+import type { CollectionBeforeChangeHook, CollectionConfig, Field } from 'payload'
+import { isAdmin, isAdminFieldLevel, isAdminOrStaff, isStaffUser } from '@/access'
+import { bilingual } from '@/fields/bilingual'
 
 const beansOnly = (_: unknown, sibling: { type?: string }) => sibling?.type === 'beans'
+const adminOnly = { update: isAdminFieldLevel }
 
+type Variant = { id?: string | null; stock?: number | null }
 
-type Variant = { id?: string | null; stock?: number | null; stockAdjust?: number | null }
-
-/**
- * Saves from the admin/API never write the stock number they loaded (it may be stale after checkouts).
- * They keep the live value and apply stockAdjust as a delta. Server code (seed, no user) may set stock directly.
- */
-const keepLiveStock: CollectionBeforeChangeHook = ({ data, originalDoc, req, operation }) => {
-  if (!req.user || !Array.isArray(data.variants)) return data
-  const live = new Map<string, number>(((originalDoc?.variants ?? []) as Variant[]).map((v) => [v.id ?? '', v.stock ?? 0]))
-  data.variants = (data.variants as Variant[]).map((v) => {
-    const base = operation === 'update' && v.id && live.has(v.id) ? live.get(v.id)! : (v.stock ?? 0)
-    return { ...v, stock: Math.max(0, base + (Number(v.stockAdjust) || 0)), stockAdjust: 0 }
-  })
+/** Staff may only change stock numbers: they cannot add, remove or rename variants. */
+const staffStockOnly: CollectionBeforeChangeHook = ({ data, originalDoc, req, operation }) => {
+  if (operation !== 'update' || (req.user as { role?: string } | null)?.role === 'admin') return data
+  const stock = new Map(((data.variants ?? []) as Variant[]).map((v) => [v.id, v.stock]))
+  data.variants = ((originalDoc?.variants ?? []) as Variant[]).map((v) => ({ ...v, stock: Math.max(0, Number(stock.get(v.id) ?? v.stock) || 0) }))
   return data
 }
 
+/** Everything except stock is admin-only to edit; staff see it read-only. */
+const adminEdits = (fields: Field[]): Field[] =>
+  fields.map((f) => {
+    if ('name' in f && f.name === 'variants') return f
+    if (f.type === 'collapsible' || f.type === 'row') return { ...f, fields: adminEdits(f.fields) }
+    return 'name' in f ? ({ ...f, access: { ...(f as { access?: object }).access, ...adminOnly } } as Field) : f
+  })
+
 export const Products: CollectionConfig = {
   slug: 'products',
-  hooks: { beforeChange: [keepLiveStock], afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
-  labels: { singular: 'Produk', plural: 'Produk toko' },
-  admin: { useAsTitle: 'name', group: 'Toko', defaultColumns: ['name', 'type', 'active', 'featured'] },
+  hooks: { beforeChange: [staffStockOnly], afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
+  labels: { singular: 'Product', plural: 'Shop products' },
+  admin: { useAsTitle: 'name', group: 'Shop', defaultColumns: ['name', 'type', 'active', 'featured'] },
   access: {
     read: ({ req }) => (isStaffUser(req) ? true : { active: { equals: true } }),
     create: isAdmin,
-    update: isAdmin,
+    update: isAdminOrStaff,
     delete: isAdmin,
   },
   defaultSort: 'order',
-  fields: [
+  fields: adminEdits([
     {
       name: 'type',
       type: 'select',
       required: true,
       options: [
-        { label: 'Biji kopi', value: 'beans' },
+        { label: 'Beans', value: 'beans' },
         { label: 'Merchandise', value: 'merch' },
       ],
     },
-    { name: 'name', type: 'text', validate: requiredInDefaultLocale, localized: true },
-    { name: 'slug', type: 'text', required: true, unique: true, index: true },
-    { name: 'description', type: 'textarea', localized: true },
+    { name: 'name', type: 'text', required: true, admin: { description: 'Same name on both language sites.' } },
+    { name: 'slug', type: 'text', required: true, unique: true, index: true, admin: { description: 'The web address: /shop/<slug>. Lowercase words with dashes, e.g. kerinci-natural. Changing it breaks old links.' } },
+    ...bilingual({ name: 'description', label: 'Description', type: 'textarea' }),
     { name: 'images', type: 'upload', relationTo: 'media', hasMany: true },
-    { name: 'featured', type: 'checkbox', defaultValue: false, admin: { description: 'Disematkan paling atas di "Roast log" Home. Tanpa centang, biji aktif tetap tampil, urut tanggal sangrai terbaru (maks. 4).' } },
-    { name: 'active', type: 'checkbox', defaultValue: true },
-    { name: 'order', type: 'number', defaultValue: 0 },
+    { name: 'featured', type: 'checkbox', defaultValue: false, admin: { description: 'Pinned to the top of the "Roast log" on Home. Unticked active beans still show there, newest roast first (max 4).' } },
+    { name: 'active', type: 'checkbox', defaultValue: true, admin: { description: 'Untick to hide it from the shop without deleting it.' } },
+    { name: 'order', type: 'number', defaultValue: 0, admin: { description: 'Lower numbers show first.' } },
     {
       name: 'variants',
       type: 'array',
       required: true,
       minRows: 1,
-      admin: { description: 'Beans: per berat (250g, 500g, 1kg). Merch: per ukuran.' },
+      admin: { description: 'Beans: one per weight (250 g, 500 g, 1 kg). Merch: one per size.' },
       fields: [
-        { name: 'label', type: 'text', validate: requiredInDefaultLocale, localized: true },
-        { name: 'price', type: 'number', required: true, min: 0, access: { update: isAdminFieldLevel } },
-        { name: 'stock', type: 'number', required: true, min: 0, defaultValue: 0, admin: { readOnly: true, description: 'Stok saat ini. Ubah lewat "Tambah/kurangi stok".' } },
-        { name: 'stockAdjust', type: 'number', defaultValue: 0, admin: { description: 'Tambah/kurangi stok: isi +10 setelah restock, -2 untuk barang rusak. Kembali ke 0 setelah disimpan.' } },
-        { name: 'weightGrams', type: 'number', required: true, min: 1, admin: { description: 'Berat kirim termasuk kemasan.' } },
+        { name: 'label', type: 'text', required: true, access: adminOnly },
+        { name: 'price', type: 'number', required: true, min: 0, access: adminOnly },
+        { name: 'stock', type: 'number', required: true, min: 0, defaultValue: 0, admin: { description: 'Units on hand. Type the real count; each paid order lowers it.' } },
+        { name: 'weightGrams', type: 'number', required: true, min: 1, access: adminOnly, admin: { description: 'Shipping weight in grams, packaging included.' } },
       ],
     },
     {
       type: 'collapsible',
-      label: 'Detail biji kopi',
+      label: 'Bean details',
       admin: { condition: beansOnly },
       fields: [
-        { name: 'origin', type: 'text', localized: true },
-        { name: 'process', type: 'text', localized: true },
-        { name: 'tastingNotes', type: 'text', localized: true, admin: { description: 'Pisahkan dengan koma.' } },
+        { name: 'origin', type: 'text', admin: { description: 'Region, e.g. Kerinci, Jambi.' } },
+        ...bilingual({ name: 'process', label: 'Process', type: 'text' }),
+        ...bilingual({ name: 'tastingNotes', label: 'Tasting notes', type: 'text', admin: { description: 'Separate with commas.' } }),
         {
           name: 'roastProfile',
           type: 'select',
@@ -83,9 +84,9 @@ export const Products: CollectionConfig = {
             { label: 'Dark', value: 'dark' },
           ],
         },
-        { name: 'lot', type: 'text' },
+        { name: 'lot', type: 'text', admin: { description: 'Roast batch code printed on the bag, e.g. BB-0412. Lets a customer trace the bag to its roast.' } },
         { name: 'roastDate', type: 'date' },
       ],
     },
-  ],
+  ]),
 }

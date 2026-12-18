@@ -4,7 +4,7 @@ import s from './Wordmark.module.css'
 export function Wordmark({ className = '' }: { className?: string }) {
   return (
     <span className={`${s.mark} ${className}`}>
-      Best<span aria-hidden="true" className={s.slash}>\</span>
+      <span>Best<span aria-hidden="true" className={s.slash}>\</span></span>
       <span className="visually-hidden"> </span>
       <em className={s.batch}>Batch</em>
     </span>

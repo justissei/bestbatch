@@ -22,7 +22,7 @@ function notify(orderNumber: string, total: number, status: string): [Parameters
 }
 
 const input = (qty = 2) => ({
-  lines: [{ productId: product.id, variantId: product.v, grind: 'espresso', qty, price: 1 } as never],
+  lines: [{ productId: product.id, variantId: product.v, qty, price: 1 } as never],
   contact: { name: 'Pembeli Uji', email: 'uji@example.com', phone: '081200000000' },
   fulfilment: 'pickup' as const,
   shippingOptionId: 'pickup:sunter',
@@ -32,13 +32,12 @@ const input = (qty = 2) => ({
 beforeAll(async () => {
   payload = await getTestPayload()
   await resetDb(payload, ['orders', 'products', 'branches'])
-  await payload.updateGlobal({ slug: 'site', data: { grindOptions: [{ value: 'whole-bean', label: 'Whole Bean' }, { value: 'espresso', label: 'Espresso' }] } })
-  await payload.create({ collection: 'branches', locale: 'id', data: { name: 'Sunter', slug: 'sunter', address: 'Jl. Danau Sunter', whatsapp: '6280000000000', active: true } as never })
+  await payload.create({ collection: 'branches', data: { name: 'Sunter', slug: 'sunter', address: 'Jl. Danau Sunter', whatsapp: '6280000000000', active: true } as never })
 })
 
 beforeEach(async () => {
   await resetDb(payload, ['orders', 'products'])
-  const p = await payload.create({ collection: 'products', locale: 'id', data: { type: 'beans', name: 'Toraja', slug: 'toraja', active: true, variants: [{ label: '250 g', price: 158000, stock: 10, weightGrams: 300 }] } })
+  const p = await payload.create({ collection: 'products', data: { type: 'beans', name: 'Toraja', slug: 'toraja', active: true, variants: [{ label: '250 g', price: 158000, stock: 10, weightGrams: 300 }] } })
   product = { id: p.id, v: p.variants![0].id! }
 })
 

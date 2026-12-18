@@ -13,36 +13,29 @@ const richText = (text: string) => ({
   },
 })
 
-/** Split {id,en} leaves into two locale payloads. */
-function pick(value: unknown, locale: 'id' | 'en'): unknown {
-  if (Array.isArray(value)) return value.map((v) => pick(v, locale))
+/** Turn {id,en} leaves into `x` (Indonesian) + `xEn` (English) fields. Extra `xEn` keys on single-language fields are ignored by Payload. */
+function flat(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(flat)
   if (value && typeof value === 'object') {
-    const o = value as Record<string, unknown>
-    if (Object.keys(o).length === 2 && 'id' in o && 'en' in o && typeof o.id === 'string') return o[locale]
-    return Object.fromEntries(Object.entries(o).map(([k, v]) => [k, pick(v, locale)]))
+    const out: Record<string, unknown> = {}
+    for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
+      const o = v as Record<string, unknown> | null
+      if (o && typeof o === 'object' && !Array.isArray(o) && Object.keys(o).length === 2 && 'id' in o && 'en' in o) {
+        out[k] = o.id
+        out[`${k}En`] = o.en
+      } else out[k] = flat(v)
+    }
+    return out
   }
   return value
 }
 
 async function upsert(payload: Payload, collection: CollectionSlug, where: Record<string, unknown>, data: Record<string, unknown>) {
   const found = await payload.find({ collection, where: where as never, limit: 1, depth: 0 })
-  const idData = pick(data, 'id') as Record<string, unknown>
-  const enData = pick(data, 'en') as Record<string, unknown>
-  const doc = found.docs[0]
-    ? await payload.update({ collection, id: found.docs[0].id, data: idData as never, locale: 'id', depth: 0 })
-    : await payload.create({ collection, data: idData as never, locale: 'id', depth: 0 })
-  // Re-send arrays with the ids Payload assigned so EN text lands on the same rows.
-  const withIds = (en: unknown, saved: unknown): unknown => {
-    if (Array.isArray(en) && Array.isArray(saved)) return en.map((row, i) => withIds(row, saved[i]))
-    if (en && typeof en === 'object' && saved && typeof saved === 'object') {
-      const s = saved as Record<string, unknown>
-      const out = Object.fromEntries(Object.entries(en as Record<string, unknown>).map(([k, v]) => [k, withIds(v, s[k])]))
-      return 'id' in s && Array.isArray(en) === false ? { ...out, id: s.id } : out
-    }
-    return en
-  }
-  await payload.update({ collection, id: doc.id, data: withIds(enData, doc) as never, locale: 'en', depth: 0 })
-  return doc
+  const flatData = flat(data) as never
+  return found.docs[0]
+    ? payload.update({ collection, id: found.docs[0].id, data: flatData, depth: 0 })
+    : payload.create({ collection, data: flatData, depth: 0 })
 }
 
 export async function seed(payload: Payload) {
@@ -72,7 +65,7 @@ export async function seed(payload: Payload) {
 
   for (const [i, m] of d.menu.entries()) {
     const ids = m.branches === 'all' ? Object.values(branchIds) : (m.branches as string[]).map((s) => branchIds[s])
-    await upsert(payload, 'menu-items', { 'name': { equals: (m.name as L).id } }, { ...m, branches: ids, available: true, order: i })
+    await upsert(payload, 'menu-items', { name: { equals: (m.name as L).id } }, { ...m, branches: ids, available: true, order: i })
   }
   log(`${d.menu.length} menu items`)
 
@@ -98,29 +91,10 @@ export async function seed(payload: Payload) {
   }
   log('policy pages')
 
-  const site = { contact: { email: 'hello@bestbatch.co.id', phone: '+62 21 5550 1020', whatsapp: '6280000000000', address: { id: 'Jakarta Utara, Indonesia', en: 'North Jakarta, Indonesia' }, instagram: 'https://instagram.com/' }, grindOptions: d.grindOptions }
-  for (const locale of ['id', 'en'] as const) {
-    await payload.updateGlobal({ slug: 'site', locale, data: pick(site, locale) as never })
-    await payload.updateGlobal({ slug: 'home-page', locale, data: pick(d.home, locale) as never })
-    await payload.updateGlobal({ slug: 'about-page', locale, data: pick(d.about, locale) as never })
-  }
-  // Second pass keeps array row ids aligned between locales.
-  for (const slug of ['site', 'home-page', 'about-page'] as const) {
-    const saved = await payload.findGlobal({ slug, locale: 'id', depth: 0 })
-    const src = slug === 'site' ? site : slug === 'home-page' ? d.home : d.about
-    const en = pick(src, 'en') as Record<string, unknown>
-    for (const [k, v] of Object.entries(en)) {
-      const rows = (saved as unknown as Record<string, unknown>)[k]
-      if (Array.isArray(v) && Array.isArray(rows)) en[k] = v.map((row, i) => ({ ...(row as object), id: (rows[i] as { id: string }).id }))
-    }
-    const id = pick(src, 'id') as Record<string, unknown>
-    for (const [k, v] of Object.entries(id)) {
-      const rows = (saved as unknown as Record<string, unknown>)[k]
-      if (Array.isArray(v) && Array.isArray(rows)) id[k] = v.map((row, i) => ({ ...(row as object), id: (rows[i] as { id: string }).id }))
-    }
-    await payload.updateGlobal({ slug, locale: 'id', data: id as never })
-    await payload.updateGlobal({ slug, locale: 'en', data: en as never })
-  }
+  const site = { contact: { email: 'hello@bestbatch.co.id', phone: '+62 21 5550 1020', whatsapp: '6280000000000', address: 'Jakarta Utara, Indonesia', instagram: 'https://instagram.com/' } }
+  await payload.updateGlobal({ slug: 'site', data: site })
+  await payload.updateGlobal({ slug: 'home-page', data: flat(d.home) as never })
+  await payload.updateGlobal({ slug: 'about-page', data: flat(d.about) as never })
   log('globals')
 }
 

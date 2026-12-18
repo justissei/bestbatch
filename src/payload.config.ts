@@ -37,14 +37,7 @@ export default buildConfig({
   },
   collections: [Users, Customers, Orders, Products, Media, Branches, MenuItems, Pastries, Articles, Pages, Inquiries],
   globals: [Site, HomePage, AboutPage],
-  localization: {
-    locales: [
-      { label: 'Bahasa Indonesia', code: 'id' },
-      { label: 'English', code: 'en' },
-    ],
-    defaultLocale: 'id',
-    fallback: true,
-  },
+  // No Payload localization: each text field has an Indonesian field and an optional English twin (see fields/bilingual).
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

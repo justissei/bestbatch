@@ -57,15 +57,12 @@
     "checkout": "Continue to payment",
     "remove": "Remove",
     "qty": "Quantity",
-    "added": "Added to cart",
-    "grind": "Grind"
+    "added": "Added to cart"
   },
   "product": {
     "addToCart": "Add to cart",
     "outOfStock": "Sold out",
     "variant": "Size",
-    "grind": "Grind",
-    "grindHelp": "Pick the one that matches your brewer. We grind when your order is packed.",
     "origin": "Origin",
     "process": "Process",
     "tastingNotes": "Tasting notes",
@@ -107,7 +104,6 @@
       "NOT_FOUND": "A product is no longer available.",
       "INACTIVE": "A product is no longer for sale.",
       "OUT_OF_STOCK": "Not enough stock for",
-      "INVALID_GRIND": "Invalid grind option.",
       "SHIPPING": "That shipping service is unavailable. Please pick again.",
       "UNKNOWN": "We could not start the payment. Try again in a moment.",
       "CONTACT": "Check your name, email, WhatsApp number and address.",
@@ -305,7 +301,6 @@
       "corporate": "Coffee and pastry for meetings, office events and hampers.",
       "collaboration": "Joint menus, pop-ups or limited products with other brands."
     },
-    "factsLabel": "Production numbers",
     "formTitle": "Tell us what you need",
     "formLead": "Fill in the form below. Our team replies by email or WhatsApp.",
     "toForm": "Go to the partnership form"

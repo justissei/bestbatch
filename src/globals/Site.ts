@@ -1,12 +1,12 @@
 import { revalidateGlobal } from '@/hooks/revalidate'
 import type { GlobalConfig } from 'payload'
 import { anyone, isAdmin } from '@/access'
-import { requiredInDefaultLocale } from '@/fields/requiredInDefaultLocale'
+import { bilingual } from '@/fields/bilingual'
 
 export const Site: GlobalConfig = {
   slug: 'site',
   hooks: { afterChange: [revalidateGlobal] },
-  label: 'Pengaturan situs',
+  label: 'Site settings',
   admin: { group: 'Admin' },
   access: { read: anyone, update: isAdmin },
   fields: [
@@ -16,27 +16,17 @@ export const Site: GlobalConfig = {
       fields: [
         { name: 'email', type: 'email' },
         { name: 'phone', type: 'text' },
-        { name: 'whatsapp', type: 'text', admin: { description: 'WhatsApp pusat (pastry, catering, B2B). Format 62812xxxx' } },
-        { name: 'address', type: 'textarea', localized: true },
+        { name: 'whatsapp', type: 'text', admin: { description: 'Head-office WhatsApp (pastry, catering, B2B). Format: 62812xxxx' } },
+        { name: 'address', type: 'textarea' },
         { name: 'instagram', type: 'text' },
         { name: 'tiktok', type: 'text' },
-      ],
-    },
-    {
-      name: 'grindOptions',
-      type: 'array',
-      admin: { description: 'Pilihan gilingan biji kopi (bahasa barista). Urutan = urutan tampil.' },
-      fields: [
-        { name: 'value', type: 'text', required: true },
-        { name: 'label', type: 'text', validate: requiredInDefaultLocale, localized: true },
-        { name: 'description', type: 'text', localized: true },
       ],
     },
     {
       name: 'shippingCouriers',
       type: 'text',
       defaultValue: 'jne,sicepat,jnt,anteraja,gojek,grab',
-      admin: { description: 'Kode kurir Biteship dipisah koma.' },
+      admin: { description: 'Biteship courier codes, comma separated.' },
     },
   ],
 }

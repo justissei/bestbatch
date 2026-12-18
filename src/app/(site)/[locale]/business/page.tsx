@@ -4,6 +4,7 @@ import { pageMetadata } from '@/lib/seo'
 import { getAbout } from '@/lib/content'
 import { Button } from '@/components/site/Button'
 import { InquiryForm } from '@/components/forms/InquiryForm'
+import { Facts } from '@/components/site/Facts'
 import p from '@/components/site/page.module.css'
 
 type Props = { params: Promise<{ locale: string }> }
@@ -42,21 +43,7 @@ export default async function BusinessPage({ params }: Props) {
         </div>
       </section>
 
-      {!!about.facts?.length && (
-        <section className={`${p.sectionTight} ${p.ink}`}>
-          <div className={`container ${p.log}`}>
-            <p className={p.logLabel}>{b.factsLabel}</p>
-            <dl style={{ display: 'grid', gap: 32, gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))' }}>
-              {about.facts.map((f) => (
-                <div key={f.id}>
-                  <dt style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.6rem, 6vw, 4rem)', lineHeight: 1 }}>{f.value}</dt>
-                  <dd style={{ margin: '10px 0 0', color: 'var(--grey-300)' }}>{f.label}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-      )}
+      {!!about.facts?.length && <Facts label={t.about.factsLabel} facts={about.facts} />}
 
       <section className={p.section}>
         <div className={`container ${p.log}`}>

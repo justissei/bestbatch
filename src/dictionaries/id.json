@@ -57,15 +57,12 @@
     "checkout": "Lanjut ke pembayaran",
     "remove": "Hapus",
     "qty": "Jumlah",
-    "added": "Masuk keranjang",
-    "grind": "Gilingan"
+    "added": "Masuk keranjang"
   },
   "product": {
     "addToCart": "Masukkan ke keranjang",
     "outOfStock": "Stok habis",
     "variant": "Ukuran",
-    "grind": "Gilingan",
-    "grindHelp": "Pilih sesuai alat seduhmu. Kami giling saat pesanan diproses.",
     "origin": "Asal",
     "process": "Proses",
     "tastingNotes": "Catatan rasa",
@@ -107,7 +104,6 @@
       "NOT_FOUND": "Ada produk yang sudah tidak tersedia.",
       "INACTIVE": "Ada produk yang sudah tidak dijual.",
       "OUT_OF_STOCK": "Stok tidak cukup untuk",
-      "INVALID_GRIND": "Pilihan gilingan tidak valid.",
       "SHIPPING": "Layanan kirim tidak tersedia. Pilih lagi.",
       "UNKNOWN": "Pembayaran belum bisa dibuat. Coba lagi sebentar.",
       "CONTACT": "Periksa lagi nama, email, nomor WhatsApp, dan alamat.",
@@ -305,7 +301,6 @@
       "corporate": "Kopi dan pastry untuk rapat, acara kantor, dan hampers.",
       "collaboration": "Menu bersama, pop-up, atau produk edisi terbatas dengan brand lain."
     },
-    "factsLabel": "Angka produksi",
     "formTitle": "Ceritakan kebutuhanmu",
     "formLead": "Isi form di bawah. Tim kami membalas lewat email atau WhatsApp.",
     "toForm": "Isi form kerja sama"

@@ -1,33 +1,33 @@
 import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
 import type { CollectionConfig } from 'payload'
 import { anyone, isAdmin } from '@/access'
-import { requiredInDefaultLocale } from '@/fields/requiredInDefaultLocale'
+import { bilingual } from '@/fields/bilingual'
 
 export const Branches: CollectionConfig = {
   slug: 'branches',
   hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
-  admin: { useAsTitle: 'name', group: 'Konten', defaultColumns: ['name', 'whatsapp', 'active'] },
+  admin: { useAsTitle: 'name', group: 'Content', defaultColumns: ['name', 'whatsapp', 'active'] },
   access: { read: anyone, create: isAdmin, update: isAdmin, delete: isAdmin },
   defaultSort: 'order',
   fields: [
     { name: 'name', type: 'text', required: true },
-    { name: 'slug', type: 'text', required: true, unique: true, index: true },
-    { name: 'order', type: 'number', defaultValue: 0 },
-    { name: 'address', type: 'textarea', validate: requiredInDefaultLocale, localized: true },
+    { name: 'slug', type: 'text', required: true, unique: true, index: true, admin: { description: 'The web address: /locations/<slug>.' } },
+    { name: 'order', type: 'number', defaultValue: 0, admin: { description: 'Lower numbers show first.' } },
+    { name: 'address', type: 'textarea', required: true },
     { name: 'postalCode', type: 'text' },
-    { name: 'mapsUrl', type: 'text', admin: { description: 'Link Google Maps untuk tombol "Buka di Google Maps".' } },
-    { name: 'mapsEmbedUrl', type: 'text', admin: { description: 'URL embed (Bagikan → Sematkan peta → ambil src).' } },
-    { name: 'whatsapp', type: 'text', required: true, admin: { description: 'Format 62812xxxx' } },
+    { name: 'mapsUrl', type: 'text', admin: { description: 'Google Maps link for the "Open in Google Maps" button.' } },
+    { name: 'mapsEmbedUrl', type: 'text', admin: { description: 'Embed URL (Share → Embed a map → copy the src).' } },
+    { name: 'whatsapp', type: 'text', required: true, admin: { description: 'Format: 62812xxxx' } },
     {
       name: 'hours',
       type: 'array',
       fields: [
-        { name: 'label', type: 'text', validate: requiredInDefaultLocale, localized: true },
+        ...bilingual({ name: 'label', label: 'Days', type: 'text', required: true }),
         { name: 'time', type: 'text', required: true },
       ],
     },
-    { name: 'facilities', type: 'array', fields: [{ name: 'label', type: 'text', validate: requiredInDefaultLocale, localized: true }] },
-    { name: 'note', type: 'textarea', localized: true },
+    { name: 'facilities', type: 'array', fields: bilingual({ name: 'label', label: 'Facility', type: 'text', required: true }) },
+    ...bilingual({ name: 'note', label: 'Note', type: 'textarea' }),
     { name: 'image', type: 'upload', relationTo: 'media' },
     { name: 'active', type: 'checkbox', defaultValue: true },
   ],

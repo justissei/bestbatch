@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import type { Payload } from 'payload'
+import { pickLocale } from '@/lib/bilingual'
 import { getTestPayload, makeUser, resetDb } from './helpers'
 
 let payload: Payload
@@ -17,22 +18,19 @@ beforeAll(async () => {
   staff = await makeUser(payload, 'staff')
   const branch = await payload.create({
     collection: 'branches',
-    locale: 'id',
     data: { name: 'Sunter', slug: 'sunter', address: 'Jl. Danau Sunter Utara', note: 'Catatan cabang', whatsapp: '628000', active: true },
   })
   const item = await payload.create({
     collection: 'menu-items',
-    locale: 'id',
     data: { name: 'Kopi Susu', category: 'coffee', price: 32000, branches: [branch.id], available: true },
   })
   menuItemId = item.id
   const art = await payload.create({
     collection: 'articles',
-    locale: 'id',
     data: { title: 'Seduh V60', slug: 'seduh-v60', excerpt: 'Ringkas', _status: 'published', publishedAt: new Date().toISOString() },
   })
   articleId = art.id
-  await payload.create({ collection: 'articles', locale: 'id', data: { title: 'Draf', slug: 'draf', _status: 'draft' }, draft: true })
+  await payload.create({ collection: 'articles', data: { title: 'Draf', slug: 'draf', _status: 'draft' }, draft: true })
 })
 
 describe('anonymous visitors', () => {
@@ -91,9 +89,9 @@ describe('admin', () => {
   })
 })
 
-describe('localization', () => {
-  it('falls back to Indonesian when English is missing', async () => {
-    const res = await payload.find({ collection: 'branches', locale: 'en', where: { slug: { equals: 'sunter' } }, ...anon })
-    expect(res.docs[0]?.note).toBe('Catatan cabang')
+describe('bilingual content', () => {
+  it('English site falls back to Indonesian when the English twin is empty', async () => {
+    const res = await payload.find({ collection: 'branches', where: { slug: { equals: 'sunter' } }, ...anon })
+    expect(pickLocale(res.docs[0], 'en').note).toBe('Catatan cabang')
   })
 })

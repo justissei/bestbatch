@@ -3,8 +3,8 @@ import { anyone, isAdmin, isAdminOrStaff, isAdminOrStaffFieldLevel } from '@/acc
 
 export const Inquiries: CollectionConfig = {
   slug: 'inquiries',
-  labels: { singular: 'Pertanyaan', plural: 'Pertanyaan & kerja sama' },
-  admin: { useAsTitle: 'name', group: 'Penjualan', defaultColumns: ['name', 'type', 'businessName', 'status', 'createdAt'] },
+  labels: { singular: 'Inquiry', plural: 'Inquiries' },
+  admin: { useAsTitle: 'name', group: 'Sales', defaultColumns: ['name', 'type', 'businessName', 'status', 'createdAt'] },
   access: { read: isAdminOrStaff, create: anyone, update: isAdminOrStaff, delete: isAdmin },
   fields: [
     {
@@ -12,11 +12,11 @@ export const Inquiries: CollectionConfig = {
       type: 'select',
       required: true,
       options: [
-        { label: 'Wholesale biji kopi', value: 'wholesale' },
-        { label: 'Suplai pastry', value: 'pastry-supply' },
-        { label: 'Pesanan korporat', value: 'corporate' },
-        { label: 'Kolaborasi', value: 'collaboration' },
-        { label: 'Pertanyaan umum', value: 'contact' },
+        { label: 'Wholesale beans', value: 'wholesale' },
+        { label: 'Pastry supply', value: 'pastry-supply' },
+        { label: 'Corporate order', value: 'corporate' },
+        { label: 'Collaboration', value: 'collaboration' },
+        { label: 'General question', value: 'contact' },
       ],
     },
     { name: 'businessName', type: 'text', maxLength: 160 },
@@ -29,9 +29,9 @@ export const Inquiries: CollectionConfig = {
       type: 'select',
       defaultValue: 'new',
       options: [
-        { label: 'Baru', value: 'new' },
-        { label: 'Diproses', value: 'in-progress' },
-        { label: 'Selesai', value: 'closed' },
+        { label: 'New', value: 'new' },
+        { label: 'In progress', value: 'in-progress' },
+        { label: 'Closed', value: 'closed' },
       ],
       // Visitors can't set status on create; it always starts as "new".
       access: { create: isAdminOrStaffFieldLevel, update: isAdminOrStaffFieldLevel },

@@ -31,11 +31,10 @@ beforeAll(async () => {
   staff = await makeUser(payload, 'staff')
   const p = await payload.create({
     collection: 'products',
-    locale: 'id',
     data: { type: 'beans', name: 'Toraja', slug: 'toraja', active: true, variants: [{ label: '250g', price: 100000, stock: 5, weightGrams: 300 }] },
   })
   productId = p.id
-  await payload.create({ collection: 'products', locale: 'id', data: { type: 'merch', name: 'Hidden', slug: 'hidden', active: false, variants: [{ label: 'One', price: 1, stock: 1, weightGrams: 1 }] } })
+  await payload.create({ collection: 'products', data: { type: 'merch', name: 'Hidden', slug: 'hidden', active: false, variants: [{ label: 'One', price: 1, stock: 1, weightGrams: 1 }] } })
   const mk = async (email: string) => {
     const c = await payload.create({ collection: 'customers', data: { email, password: 'test-password-1', name: email, _verified: true }, overrideAccess: true })
     return { id: c.id, collection: 'customers' as const }

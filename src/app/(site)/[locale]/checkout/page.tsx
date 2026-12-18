@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { pageContext } from '@/lib/page'
-import { getSite } from '@/lib/content'
 import { getCurrentCustomer } from '@/lib/customer'
 import { CheckoutForm } from '@/components/checkout/CheckoutForm'
 import p from '@/components/site/page.module.css'
@@ -14,8 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CheckoutPage({ params }: Props) {
   const { locale, t } = await pageContext(params)
-  const [site, customer] = await Promise.all([getSite(locale), getCurrentCustomer()])
-  const grindLabels = Object.fromEntries((site.grindOptions ?? []).map((g) => [g.value, g.label ?? g.value]))
+  const customer = await getCurrentCustomer()
   return (
     <>
       <header className={p.head} style={{ paddingBlock: '48px 32px' }}>
@@ -25,7 +23,6 @@ export default async function CheckoutPage({ params }: Props) {
         <CheckoutForm
           locale={locale}
           t={t}
-          grindLabels={grindLabels}
           customer={customer ? {
             name: customer.name,
             email: customer.email,

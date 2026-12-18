@@ -113,16 +113,6 @@ export const policies = [
       '[DRAFT, owner to review] We store name, email, phone and address only to process orders and answer enquiries, in line with Indonesia Law No. 27 of 2022 on Personal Data Protection. Payment data is processed by Midtrans and never stored by us. You can ask for your data to be deleted by email.') },
 ]
 
-export const grindOptions = [
-  { value: 'whole-bean', label: l('Whole Bean', 'Whole Bean'), description: l('Tidak digiling', 'Not ground') },
-  { value: 'espresso', label: l('Espresso', 'Espresso'), description: l('Fine', 'Fine') },
-  { value: 'moka-pot', label: l('Moka Pot', 'Moka Pot'), description: l('Fine-medium', 'Fine-medium') },
-  { value: 'pour-over', label: l('Pour Over / V60', 'Pour Over / V60'), description: l('Medium-fine', 'Medium-fine') },
-  { value: 'aeropress', label: l('AeroPress', 'AeroPress'), description: l('Medium', 'Medium') },
-  { value: 'french-press', label: l('French Press', 'French Press'), description: l('Coarse', 'Coarse') },
-  { value: 'cold-brew', label: l('Cold Brew', 'Cold Brew'), description: l('Extra coarse', 'Extra coarse') },
-]
-
 export const home = {
   heroIntro: l('Kopi specialty yang kami sangrai sendiri dan pastry yang dipanggang setiap pagi. Tiga cabang di Jakarta Utara dan PIK 2.', 'Specialty coffee we roast ourselves and pastry baked every morning. Three branches in North Jakarta and PIK 2.'),
   storyTitle: l('Batch kecil. Ukuran yang presisi.', 'Small batch. Big precision.'),

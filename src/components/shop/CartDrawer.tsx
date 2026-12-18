@@ -10,9 +10,9 @@ import { useCart } from './CartProvider'
 import { useProductsById } from './useProductsById'
 import s from './CartDrawer.module.css'
 
-type Props = { locale: Locale; t: Dict; grindLabels: Record<string, string> }
+type Props = { locale: Locale; t: Dict }
 
-export function CartDrawer({ locale, t, grindLabels }: Props) {
+export function CartDrawer({ locale, t }: Props) {
   const { lines, open, setOpen, setQty, remove } = useCart()
   const ref = useRef<HTMLDialogElement>(null)
   const { status, products } = useProductsById(open ? lines.map((l) => l.productId) : [], locale)
@@ -57,7 +57,7 @@ export function CartDrawer({ locale, t, grindLabels }: Props) {
                   <Photo media={p?.images?.[0]} alt={p?.name ?? ''} ratio="1 / 1" sizes="72px" placeholderLabel="" />
                   <div>
                     <h3>{p?.name ?? t.checkout.errors.NOT_FOUND}</h3>
-                    <p className={s.sub}>{[v?.label, l.grind && `${t.cart.grind}: ${grindLabels[l.grind] ?? l.grind}`].filter(Boolean).join(' · ')}</p>
+                    <p className={s.sub}>{v?.label}</p>
                     <div className={s.controls}>
                       <div className={s.qty} role="group" aria-label={t.cart.qty}>
                         <button type="button" aria-label="−1" onClick={() => setQty(key, l.qty - 1)}>−</button>

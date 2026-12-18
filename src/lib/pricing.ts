@@ -3,7 +3,7 @@ import type { CartLine } from '@/lib/cart'
 import { MAX_QTY } from '@/lib/cart'
 import type { Locale } from '@/lib/i18n'
 
-export type CartErrorCode = 'EMPTY' | 'INVALID_QTY' | 'NOT_FOUND' | 'INACTIVE' | 'OUT_OF_STOCK' | 'INVALID_GRIND'
+export type CartErrorCode = 'EMPTY' | 'INVALID_QTY' | 'NOT_FOUND' | 'INACTIVE' | 'OUT_OF_STOCK'
 
 export class CartError extends Error {
   name = 'CartError' as const
@@ -17,7 +17,6 @@ export type OrderItem = {
   variantId: string
   name: string
   variantLabel: string
-  grind?: string
   unitPrice: number
   qty: number
   lineTotal: number
@@ -36,12 +35,8 @@ export async function priceCart(payload: Payload, lines: CartLine[], locale: Loc
   }
 
   const ids = [...new Set(lines.map((l) => l.productId))]
-  const [res, site] = await Promise.all([
-    payload.find({ collection: 'products', where: { id: { in: ids } }, locale, depth: 0, limit: ids.length, overrideAccess: true }),
-    payload.findGlobal({ slug: 'site', depth: 0 }),
-  ])
+  const res = await payload.find({ collection: 'products', where: { id: { in: ids } }, depth: 0, limit: ids.length, overrideAccess: true })
   const byId = new Map(res.docs.map((p) => [p.id, p]))
-  const grinds = new Set((site.grindOptions ?? []).map((g) => g.value))
 
   const items: OrderItem[] = lines.map((l) => {
     const p = byId.get(l.productId)
@@ -49,16 +44,10 @@ export async function priceCart(payload: Payload, lines: CartLine[], locale: Loc
     if (!p.active) throw new CartError('INACTIVE', p.name ?? undefined)
     const v = p.variants?.find((x) => x.id === l.variantId)
     if (!v) throw new CartError('NOT_FOUND', p.name ?? undefined)
-    let grind: string | undefined
-    if (p.type === 'beans') {
-      grind = l.grind ?? 'whole-bean'
-      if (typeof grind !== 'string' || grind.length > 40) throw new CartError('INVALID_GRIND')
-      if (grinds.size && !grinds.has(grind)) throw new CartError('INVALID_GRIND')
-    }
-    return { product: p.id, variantId: v.id!, name: p.name ?? '', variantLabel: v.label ?? '', grind, unitPrice: v.price, qty: l.qty, lineTotal: v.price * l.qty, weightGrams: v.weightGrams * l.qty }
+    return { product: p.id, variantId: v.id!, name: p.name ?? '', variantLabel: v.label ?? '', unitPrice: v.price, qty: l.qty, lineTotal: v.price * l.qty, weightGrams: v.weightGrams * l.qty }
   })
 
-  // Same variant may appear twice (different grind): check the combined qty against stock.
+  // Same variant may appear on two lines (old carts): check the combined qty against stock.
   const need = new Map<string, number>()
   for (const i of items) need.set(i.variantId, (need.get(i.variantId) ?? 0) + i.qty)
   for (const p of res.docs) for (const v of p.variants ?? []) {

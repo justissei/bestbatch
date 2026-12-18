@@ -5,7 +5,7 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 
 export function orderConfirmation(order: Order, statusUrl: string) {
   const id = order.locale !== 'en'
-  const rows = (order.items ?? []).map((i) => `<tr><td>${esc(i.name)} ${esc(i.variantLabel)}${i.grind ? ` (${esc(i.grind)})` : ''} x${i.qty}</td><td align="right">${rupiah(i.lineTotal)}</td></tr>`).join('')
+  const rows = (order.items ?? []).map((i) => `<tr><td>${esc(i.name)} ${esc(i.variantLabel)} x${i.qty}</td><td align="right">${rupiah(i.lineTotal)}</td></tr>`).join('')
   return {
     subject: id ? `Pesanan ${order.number} sudah dibayar` : `Order ${order.number} is paid`,
     html: `<div style="font-family:Arial,sans-serif;color:#232322;max-width:560px">

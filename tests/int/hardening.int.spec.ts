@@ -11,7 +11,7 @@ const snap = async () => ({ token: 'snap-token', redirectUrl: 'https://x' })
 const stock = async () => (await payload.findByID({ collection: 'products', id: product.id, depth: 0 })).variants![0].stock
 const order = async (id: number) => payload.findByID({ collection: 'orders', id, depth: 0, overrideAccess: true })
 const input = { lines: [{ productId: 0, variantId: '', qty: 2 }], contact: { name: 'Uji', email: 'uji@example.com', phone: '081200000000' }, fulfilment: 'pickup' as const, shippingOptionId: 'pickup:sunter', locale: 'id' as const }
-const place = () => createOrder(payload, { ...input, lines: [{ productId: product.id, variantId: product.v, grind: 'whole-bean', qty: 2 }] }, { snap })
+const place = () => createOrder(payload, { ...input, lines: [{ productId: product.id, variantId: product.v, qty: 2 }] }, { snap })
 
 function notify(number: string, total: number, status: string): [Parameters<typeof applyPaymentNotification>[1], PaymentDeps] {
   const gross = `${total}.00`, code = status === 'settlement' ? '200' : '202'
@@ -24,13 +24,12 @@ function notify(number: string, total: number, status: string): [Parameters<type
 beforeAll(async () => {
   payload = await getTestPayload()
   await resetDb(payload, ['orders', 'products', 'branches'])
-  await payload.updateGlobal({ slug: 'site', data: { grindOptions: [{ value: 'whole-bean', label: 'Whole Bean' }] } })
-  await payload.create({ collection: 'branches', locale: 'id', data: { name: 'Sunter', slug: 'sunter', address: 'Jl. Danau Sunter', whatsapp: '6280000000000', active: true } as never })
+  await payload.create({ collection: 'branches', data: { name: 'Sunter', slug: 'sunter', address: 'Jl. Danau Sunter', whatsapp: '6280000000000', active: true } as never })
 })
 
 beforeEach(async () => {
   await resetDb(payload, ['orders', 'products'])
-  const p = await payload.create({ collection: 'products', locale: 'id', data: { type: 'beans', name: 'Toraja', slug: 'toraja', active: true, variants: [{ label: '250 g', price: 100000, stock: 10, weightGrams: 300 }] } })
+  const p = await payload.create({ collection: 'products', data: { type: 'beans', name: 'Toraja', slug: 'toraja', active: true, variants: [{ label: '250 g', price: 100000, stock: 10, weightGrams: 300 }] } })
   product = { id: p.id, v: p.variants![0].id! }
 })
 
@@ -67,16 +66,6 @@ describe('review fixes', () => {
   it('leaves fresh pending orders alone', async () => {
     await place()
     expect(await sweepStaleOrders(payload, new Date(), { getStatus: async () => { throw new Error('x') } })).toBe(0)
-  })
-
-  it('admin save keeps live stock and applies a stock adjustment', async () => {
-    const admin = await makeUser(payload, 'admin')
-    await place() // DB stock now 8, admin form still shows 10
-    const doc = await payload.findByID({ collection: 'products', id: product.id, depth: 0 })
-    await payload.update({ collection: 'products', id: product.id, user: admin, overrideAccess: false, data: { variants: [{ ...doc.variants![0], stock: 10 }] } })
-    expect(await stock()).toBe(8)
-    await payload.update({ collection: 'products', id: product.id, user: admin, overrideAccess: false, data: { variants: [{ ...doc.variants![0], stockAdjust: 5 }] } as never })
-    expect(await stock()).toBe(13)
   })
 
   it('staff cancelling a pending order releases its stock; staff cannot mark paid', async () => {

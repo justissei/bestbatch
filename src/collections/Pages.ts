@@ -1,27 +1,27 @@
 import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
 import type { CollectionConfig } from 'payload'
 import { anyone, isAdmin } from '@/access'
-import { requiredInDefaultLocale } from '@/fields/requiredInDefaultLocale'
+import { bilingual } from '@/fields/bilingual'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
   hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
-  labels: { singular: 'Halaman kebijakan', plural: 'Halaman kebijakan' },
-  admin: { useAsTitle: 'title', group: 'Konten' },
+  labels: { singular: 'Policy page', plural: 'Policy pages' },
+  admin: { useAsTitle: 'title', group: 'Content' },
   access: { read: anyone, create: isAdmin, update: isAdmin, delete: isAdmin },
   fields: [
-    { name: 'title', type: 'text', validate: requiredInDefaultLocale, localized: true },
+    ...bilingual({ name: 'title', label: 'Title', type: 'text', required: true }),
     {
       name: 'slug',
       type: 'select',
       required: true,
       unique: true,
       options: [
-        { label: 'Syarat & Ketentuan', value: 'terms' },
-        { label: 'Pengembalian Dana', value: 'refund' },
-        { label: 'Privasi', value: 'privacy' },
+        { label: 'Terms & conditions', value: 'terms' },
+        { label: 'Refunds', value: 'refund' },
+        { label: 'Privacy', value: 'privacy' },
       ],
     },
-    { name: 'body', type: 'richText', localized: true },
+    ...bilingual({ name: 'body', label: 'Body', type: 'richText' }),
   ],
 }

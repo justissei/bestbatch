@@ -20,14 +20,14 @@ export default async function SearchPage({ params, searchParams }: Props) {
   const q = ((await searchParams).q ?? '').trim().slice(0, 80)
   const ready = q.length >= 2
   const db = await payload()
-  const opts = { locale, depth: 0, limit: 12, overrideAccess: false } as const
+  const opts = { depth: 0, limit: 12, overrideAccess: false } as const
   const like = (field: string): Where => ({ [field]: { like: q } })
   const [products, pastries, menu, articles] = ready
     ? await Promise.all([
-        db.find({ collection: 'products', where: { and: [{ active: { equals: true } }, { or: [like('name'), like('tastingNotes'), like('origin')] }] }, ...opts }),
+        db.find({ collection: 'products', where: { and: [{ active: { equals: true } }, { or: [like('name'), like('tastingNotes'), like('tastingNotesEn'), like('origin')] }] }, ...opts }),
         db.find({ collection: 'pastries', where: like('name'), ...opts }),
         db.find({ collection: 'menu-items', where: like('name'), ...opts }),
-        db.find({ collection: 'articles', where: { or: [like('title'), like('excerpt')] }, ...opts }),
+        db.find({ collection: 'articles', where: { or: [like('title'), like('excerpt'), like('excerptEn')] }, ...opts }),
       ])
     : [null, null, null, null]
 

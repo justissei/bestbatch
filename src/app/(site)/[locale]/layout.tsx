@@ -5,7 +5,7 @@ import { getDictionary, isLocale, locales } from '@/lib/i18n'
 import { Header } from '@/components/site/Header'
 import { Footer } from '@/components/site/Footer'
 import Link from 'next/link'
-import { getSite, getSiteChrome } from '@/lib/content'
+import { getSiteChrome } from '@/lib/content'
 import { localizedPath } from '@/lib/i18n'
 import { CartProvider } from '@/components/shop/CartProvider'
 import { CartButton } from '@/components/shop/CartButton'
@@ -37,8 +37,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params
   if (!isLocale(locale)) notFound()
   const t = await getDictionary(locale)
-  const [chrome, site] = await Promise.all([getSiteChrome(locale), getSite(locale)])
-  const grindLabels = Object.fromEntries((site.grindOptions ?? []).map((g) => [g.value, g.label ?? g.value]))
+  const chrome = await getSiteChrome(locale)
   const tools = (
     <>
       <Link href={localizedPath(locale, '/search')} aria-label={t.search.title} style={{ width: 44, height: 44, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>
@@ -59,7 +58,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <Header locale={locale} t={t.nav} tools={tools} />
           <main id="main">{children}</main>
           <Footer locale={locale} t={t} branches={chrome.branches} contact={chrome.contact} />
-          <CartDrawer locale={locale} t={t} grindLabels={grindLabels} />
+          <CartDrawer locale={locale} t={t} />
           <Motion />
         </CartProvider>
       </body>

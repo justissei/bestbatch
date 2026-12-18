@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { cartReducer, lineKey, type CartLine } from '@/lib/cart'
 
-const toraja: CartLine = { productId: 1, variantId: 'v250', grind: 'pour-over', qty: 1 }
+const toraja: CartLine = { productId: 1, variantId: 'v250', qty: 1 }
 
 describe('cartReducer', () => {
-  it('merges the same product, variant and grind', () => {
+  it('merges the same product and variant', () => {
     const s = cartReducer(cartReducer([], { type: 'add', line: toraja }), { type: 'add', line: { ...toraja, qty: 2 } })
     expect(s).toEqual([{ ...toraja, qty: 3 }])
   })
 
-  it('keeps a different grind as its own line', () => {
-    const s = cartReducer([toraja], { type: 'add', line: { ...toraja, grind: 'espresso' } })
+  it('keeps a different variant as its own line', () => {
+    const s = cartReducer([toraja], { type: 'add', line: { ...toraja, variantId: 'v1k' } })
     expect(s).toHaveLength(2)
   })
 

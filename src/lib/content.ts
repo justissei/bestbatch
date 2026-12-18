@@ -31,11 +31,11 @@ export const getPastries = cache(async (locale: Locale) => {
   return res.docs
 })
 
-export const getProducts = cache(async (locale: Locale, opts: { type?: 'beans' | 'merch'; featured?: boolean } = {}) => {
+export const getProducts = cache(async (locale: Locale, opts: { type?: 'beans' | 'merch'; featured?: boolean; sort?: string[]; limit?: number } = {}) => {
   const where: Record<string, unknown> = { active: { equals: true } }
   if (opts.type) where.type = { equals: opts.type }
   if (opts.featured) where.featured = { equals: true }
-  const res = await (await payload()).find({ collection: 'products', locale, where: where as never, limit: 100, ...pub })
+  const res = await (await payload()).find({ collection: 'products', locale, where: where as never, sort: opts.sort, limit: opts.limit ?? 100, ...pub })
   return res.docs
 })
 

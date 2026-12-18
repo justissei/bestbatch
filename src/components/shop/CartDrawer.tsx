@@ -32,7 +32,7 @@ export function CartDrawer({ locale, t, grindLabels }: Props) {
   const subtotal = rows.reduce((n, r) => n + (r.v ? r.v.price * r.l.qty : 0), 0)
 
   return (
-    <dialog ref={ref} className={s.dialog} aria-labelledby="cart-title" onClose={() => setOpen(false)} onClick={(e) => e.target === ref.current && setOpen(false)}>
+    <dialog ref={ref} data-lenis-prevent className={s.dialog} aria-labelledby="cart-title" onClose={() => setOpen(false)} onClick={(e) => e.target === ref.current && setOpen(false)}>
       <div className={s.top}>
         <h2 id="cart-title">{t.cart.title}</h2>
         <button type="button" className="iconBtn" style={{ width: 44, height: 44, border: 0, background: 'none' }} aria-label={t.nav.closeMenu} onClick={() => setOpen(false)}>

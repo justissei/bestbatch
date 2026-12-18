@@ -70,7 +70,7 @@ export function Header({ locale, t, tools }: Props) {
         </div>
       </div>
       {open && (
-        <div id="mobile-nav" className={s.sheet}>
+        <div id="mobile-nav" data-lenis-prevent className={s.sheet}>
           <ul>
             {mainNav.map((n) => (
               <li key={n.key}><Link className={s.sheetLink} href={localizedPath(locale, n.path)}>{t[n.key]}</Link></li>

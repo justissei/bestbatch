@@ -54,8 +54,6 @@ button:disabled, [aria-disabled='true'] { cursor: not-allowed; }
 
 /* Motion (MOTION 2): sections rise in once; hero heading rises on load. Off under reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .reveal { opacity: 0; transform: translateY(12px); transition: opacity 500ms var(--ease), transform 500ms var(--ease); }
-  .reveal.is-in { opacity: 1; transform: none; }
   main h1 { animation: rise 600ms var(--ease) both; }
   @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 }

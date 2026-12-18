@@ -1,9 +1,12 @@
+import s from './Wordmark.module.css'
+
 // shortcut: text wordmark stands in for [LOGO]; swap for the real logo file when the owner supplies one.
-export function Wordmark({ className }: { className?: string }) {
+export function Wordmark({ className = '' }: { className?: string }) {
   return (
-    <span className={className} style={{ fontFamily: 'var(--font-display)', fontWeight: 700, letterSpacing: '0.02em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>
-      Best <span aria-hidden="true" style={{ fontWeight: 400 }}>\</span>
-      <span className="visually-hidden"> </span> Batch
+    <span className={`${s.mark} ${className}`}>
+      Best<span aria-hidden="true" className={s.slash}>\</span>
+      <span className="visually-hidden"> </span>
+      <em className={s.batch}>Batch</em>
     </span>
   )
 }

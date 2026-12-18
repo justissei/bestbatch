@@ -47,7 +47,7 @@ export const Products: CollectionConfig = {
     { name: 'slug', type: 'text', required: true, unique: true, index: true },
     { name: 'description', type: 'textarea', localized: true },
     { name: 'images', type: 'upload', relationTo: 'media', hasMany: true },
-    { name: 'featured', type: 'checkbox', defaultValue: false },
+    { name: 'featured', type: 'checkbox', defaultValue: false, admin: { description: 'Disematkan paling atas di "Roast log" Home. Tanpa centang, biji aktif tetap tampil, urut tanggal sangrai terbaru (maks. 4).' } },
     { name: 'active', type: 'checkbox', defaultValue: true },
     { name: 'order', type: 'number', defaultValue: 0 },
     {

@@ -1,0 +1,5 @@
+/* Same voice as the hero mark (Oswald 700, light grey slash); "Batch" leans to carry the brand's emphasis. */
+.mark { font-family: var(--font-display); font-weight: 700; letter-spacing: .01em; text-transform: uppercase; white-space: nowrap; line-height: 1; }
+.slash { font-weight: 400; color: var(--grey-700); margin: 0 .08em; }
+/* Oswald ships no italic; a fixed skew gives a cleaner lean than the browser's synthetic oblique. */
+.batch { display: inline-block; font-style: normal; transform: skewX(-12deg); }

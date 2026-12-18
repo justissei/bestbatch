@@ -25,7 +25,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const [t, home, beans, pastries, branches] = await Promise.all([
     getDictionary(locale),
     getHome(locale),
-    getProducts(locale, { type: 'beans', featured: true }),
+    getProducts(locale, { type: 'beans', sort: ['-featured', '-roastDate', '-createdAt'], limit: 4 }),
     getPastries(locale),
     getBranches(locale),
   ])
@@ -48,7 +48,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <Button href={path('/locations')} variant="ghost">{t.home.heroCtaBranches}</Button>
             </div>
           </div>
-          <Photo media={home.heroImage} alt="Best Batch" ratio="4 / 5" sizes="(min-width: 960px) 40vw, 100vw" priority placeholderLabel={ph} />
+          <div data-parallax><Photo media={home.heroImage} alt="Best Batch" ratio="4 / 5" sizes="(min-width: 960px) 40vw, 100vw" priority placeholderLabel={ph} /></div>
         </div>
       </section>
 
@@ -94,7 +94,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <h2 style={{ marginTop: 8, maxWidth: '18ch' }}>{t.home.linesTitle}</h2>
           <div className={s.lines} style={{ marginTop: 40 }}>
             {(home.businessLines ?? []).map((l) => (
-              <Link key={l.id} className={s.line} href={path(l.link || '/')}>
+              <Link key={l.id} data-reveal className={s.line} href={path(l.link || '/')}>
                 <h3>{l.title}</h3>
                 <p>{l.body}</p>
               </Link>

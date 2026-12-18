@@ -10,7 +10,7 @@ import { localizedPath } from '@/lib/i18n'
 import { CartProvider } from '@/components/shop/CartProvider'
 import { CartButton } from '@/components/shop/CartButton'
 import { CartDrawer } from '@/components/shop/CartDrawer'
-import { Reveal } from '@/components/site/Reveal'
+import { Motion } from '@/components/site/Motion'
 import '@/styles/globals.css'
 
 const oswald = Oswald({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-oswald', display: 'swap' })
@@ -60,7 +60,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
           <main id="main">{children}</main>
           <Footer locale={locale} t={t} branches={chrome.branches} contact={chrome.contact} />
           <CartDrawer locale={locale} t={t} grindLabels={grindLabels} />
-          <Reveal />
+          <Motion />
         </CartProvider>
       </body>
     </html>

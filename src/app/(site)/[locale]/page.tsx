@@ -40,7 +40,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section className={p.paper}>
         <div className={`container ${s.hero}`}>
           <div>
-            <h1 className={s.mark}>Best <span aria-hidden="true">\</span> Batch</h1>
+            <h1 className={s.mark}>Best <span aria-hidden="true">\</span> <em className={s.batch}>Batch</em></h1>
             <p className={s.tagline}>{t.meta.tagline}</p>
             {home.heroIntro && <p className={s.intro}>{home.heroIntro}</p>}
             <div className={p.actions}>

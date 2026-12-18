@@ -16,10 +16,12 @@ type Props = {
 /** Real photo when the CMS has one; otherwise an honest, labelled placeholder (R-23). */
 export function Photo({ media, alt, ratio = '4 / 3', sizes, priority, placeholderLabel, className = '' }: Props) {
   const m = media && typeof media === 'object' ? media : null
+  // Payload returns absolute URLs (serverURL); next/image only allows our own /api/media/file/** as a relative path.
+  const src = m?.url?.replace(/^https?:\/\/[^/]+(?=\/api\/media\/file\/)/, '')
   return (
     <div className={`${s.frame} ${className}`} style={{ aspectRatio: ratio }}>
-      {m?.url ? (
-        <Image src={m.url} alt={m.alt || alt} fill sizes={sizes} priority={priority} fetchPriority={priority ? 'high' : undefined} />
+      {src ? (
+        <Image src={src} alt={m?.alt || alt} fill sizes={sizes} priority={priority} fetchPriority={priority ? 'high' : undefined} />
       ) : (
         <div className={s.placeholder} role="img" aria-label={`${alt}. ${placeholderLabel}`}>
           {placeholderLabel && <Stamp tone="ghost">{placeholderLabel}</Stamp>}

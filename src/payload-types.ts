@@ -348,6 +348,7 @@ export interface Branch {
 export interface Media {
   id: number;
   alt: string;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -397,6 +398,9 @@ export interface Product {
   slug: string;
   description?: string | null;
   images?: (number | Media)[] | null;
+  /**
+   * Disematkan paling atas di "Roast log" Home. Tanpa centang, biji aktif tetap tampil, urut tanggal sangrai terbaru (maks. 4).
+   */
   featured?: boolean | null;
   active?: boolean | null;
   order?: number | null;
@@ -855,6 +859,7 @@ export interface ProductsSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

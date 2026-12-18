@@ -15,9 +15,9 @@ Design Read: brand site + shop for specialty-coffee and pastry customers in Jaka
 - Monochrome: owner's brand; lets product photography carry colour.
 - Square corners (radius 2px on inputs/buttons, 0 on images): printed-matter feel; pills avoided.
 - Shadow: only on overlays (cart drawer, mobile sheet) to mark elevation.
-- Glass (owner): the header only. Once the page scrolls it shrinks 68px to 56px and turns frosted, so the bar reads as floating over photography without hiding it. Solid again while the mobile menu is open. Nothing else is glass.
-- Back to top (owner): one ink square, bottom right, after a screen of scrolling. Long editorial pages and the shop list are why.
-- Motion: section reveal (12px rise, 500ms) to pace long editorial pages; hero rise-in once; hover underline on links, a 6px nudge on log rows, a slight zoom on linked photos; the two hero CTAs lean toward a mouse pointer (max 10px, owner). Nothing loops. Off under prefers-reduced-motion.
+- Glass (owner): two surfaces. (1) The nav: header plus the open mobile menu sheet, read as one panel. Once the page scrolls it shrinks 68px to 56px and turns frosted, so the bar reads as floating over photography without hiding it. The open sheet is frosted too, slightly see-through. (2) The back-to-top button, which floats over content the same way. Nothing else is glass; buttons stay solid ink so the CTA keeps the brand's ink.
+- Back to top (owner): one frosted square, bottom right, after a screen of scrolling. Long editorial pages and the shop list are why.
+- Motion: section reveal (12px rise, 500ms) to pace long editorial pages; hero rise-in once; hover underline on links, a 6px nudge on log rows, a slight zoom on linked photos; the two hero CTAs lean toward a mouse pointer (max 10px, owner). The mobile menu drops in (300ms ease-out), leaves faster (200ms ease-in), its links stagger, the burger turns into an X. Nothing loops. Off under prefers-reduced-motion.
 - Layout rhythm: sections alternate between full-bleed image, two-column log lines, and asymmetric grids so pages don't repeat one template.
 - Numbers shown (owner-verified): 12kg max roast batch, 24h bake-to-delivery, 5+ partner cities.
 - Photos: honest placeholders labelled "Foto menyusul / Photo coming" until real photography exists.

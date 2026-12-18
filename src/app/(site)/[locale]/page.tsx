@@ -34,7 +34,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const featuredPastry = pastries.filter((x) => x.featured).slice(0, 3)
   const ph = t.common.placeholderPhoto
 
-  const org = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Best Batch', url: siteUrl(), slogan: 'Uncommonly Made ◆ Uncommon Good' }
+  const org = { '@context': 'https://schema.org', '@type': 'Organization', name: 'Best Batch', url: siteUrl(), slogan: t.meta.tagline }
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(org)} />

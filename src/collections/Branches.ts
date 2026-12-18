@@ -16,7 +16,8 @@ export const Branches: CollectionConfig = {
     { name: 'address', type: 'textarea', required: true },
     { name: 'postalCode', type: 'text' },
     { name: 'mapsUrl', type: 'text', admin: { description: 'Google Maps link for the "Open in Google Maps" button.' } },
-    { name: 'mapsEmbedUrl', type: 'text', admin: { description: 'Embed URL (Share → Embed a map → copy the src).' } },
+    // Unused since the branch page shows a photo carousel; hidden, column kept so no data is dropped.
+    { name: 'mapsEmbedUrl', type: 'text', admin: { hidden: true } },
     { name: 'whatsapp', type: 'text', required: true, admin: { description: 'Format: 62812xxxx' } },
     {
       name: 'hours',
@@ -28,7 +29,8 @@ export const Branches: CollectionConfig = {
     },
     { name: 'facilities', type: 'array', fields: bilingual({ name: 'label', label: 'Facility', type: 'text', required: true }) },
     ...bilingual({ name: 'note', label: 'Note', type: 'textarea' }),
-    { name: 'image', type: 'upload', relationTo: 'media' },
+    { name: 'image', type: 'upload', relationTo: 'media', admin: { description: 'Cover photo for lists. Also shown on the branch page when Photos is empty.' } },
+    { name: 'photos', type: 'upload', relationTo: 'media', hasMany: true, admin: { description: 'Branch page carousel, in this order. Drag to reorder.' } },
     { name: 'active', type: 'checkbox', defaultValue: true },
   ],
 }

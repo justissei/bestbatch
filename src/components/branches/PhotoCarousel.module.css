@@ -1,0 +1,11 @@
+.wrap { min-width: 0; }
+.track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; background: var(--paper-2); }
+.track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; scroll-snap-align: start; }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 12px; }
+.count { font-family: var(--font-mono); font-size: .85rem; color: var(--grey-700); font-variant-numeric: tabular-nums; }
+.buttons { display: flex; gap: 8px; }
+.btn { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--white); transition: background-color .15s var(--ease), color .15s var(--ease); }
+.btn:hover:not(:disabled) { background: var(--ink); color: var(--white); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { border-color: var(--grey-200); color: var(--grey-300); }

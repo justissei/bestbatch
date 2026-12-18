@@ -8,42 +8,55 @@ import { Button } from '@/components/site/Button'
 import { Photo } from '@/components/site/Photo'
 import { Stamp } from '@/components/site/Stamp'
 import p from '@/components/site/page.module.css'
-import type { Pastry } from '@/payload-types'
+import Link from 'next/link'
+import f from '@/components/site/Filters.module.css'
+import { groupPastries, PASTRY_CATEGORIES } from '@/lib/pastryGroups'
+import { localizedPath } from '@/lib/i18n'
 
-type Props = { params: Promise<{ locale: string }> }
+type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ category?: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { t, locale } = await pageContext(params)
   return pageMetadata({ locale, path: '/pastry', title: t.pastry.title, description: t.pastry.lead })
 }
 
-export default async function PastryPage({ params }: Props) {
+export default async function PastryPage({ params, searchParams }: Props) {
   const { locale, t } = await pageContext(params)
-  const [pastries, site] = await Promise.all([getPastries(locale), getSite(locale)])
+  const [pastries, site, sp] = await Promise.all([getPastries(locale), getSite(locale), searchParams])
   const wa = site.contact?.whatsapp || ''
-  const groups: { title: string; items: Pastry[]; seasonal?: boolean }[] = [
-    { title: t.pastry.featured, items: pastries.filter((x) => x.featured) },
-    { title: t.pastry.seasonal, items: pastries.filter((x) => x.seasonal), seasonal: true },
-    { title: t.pastry.all, items: pastries.filter((x) => !x.featured && !x.seasonal) },
-  ]
+  const category = PASTRY_CATEGORIES.find((c) => c === sp.category)
+  const groups = groupPastries(pastries, category)
+  const href = (c?: string) => localizedPath(locale, c ? `/pastry?category=${c}` : '/pastry')
   return (
     <>
       <header className={p.head}>
         <div className="container"><h1>{t.pastry.title}</h1><p className={p.lead}>{t.pastry.lead}</p></div>
       </header>
-      {pastries.length === 0 && <p className={`container ${p.empty}`}>{t.common.empty}</p>}
-      {groups.filter((g) => g.items.length).map((g, gi) => (
-        <section key={g.title} className={`${p.section} ${gi === 1 ? p.paper : ''}`}>
+      {pastries.length > 0 && (
+        <nav className="container" aria-label={t.pastry.category}>
+          <div className={f.bar}>
+            <div className={f.group}>
+              <span className={f.label}>{t.pastry.category}</span>
+              <Link className={f.chip} href={href()} aria-current={!category ? 'true' : undefined}>{t.product.filterAll}</Link>
+              {PASTRY_CATEGORIES.map((c) => <Link key={c} className={f.chip} href={href(c)} aria-current={category === c ? 'true' : undefined}>{t.pastry[c]}</Link>)}
+            </div>
+          </div>
+        </nav>
+      )}
+      {groups.length === 0 && <p className={`container ${p.empty}`}>{t.common.empty}</p>}
+      {groups.map((g, gi) => (
+        <section key={g.category} className={`${p.section} ${gi % 2 ? p.paper : ''}`}>
           <div className="container">
-            <h2>{g.title}</h2>
+            <h2>{t.pastry[g.category]}</h2>
             <ul className={p.grid3} style={{ marginTop: 40 }}>
               {g.items.map((x) => (
                 <li key={x.id} className={p.item}>
-                  <Photo media={x.image} alt={x.name} ratio={gi === 0 ? '4 / 5' : '1 / 1'} sizes="(min-width: 1040px) 30vw, (min-width: 700px) 45vw, 100vw" placeholderLabel={t.common.placeholderPhoto} />
+                  <Photo media={x.image} alt={x.name} ratio="4 / 5" sizes="(min-width: 1040px) 30vw, (min-width: 700px) 45vw, 100vw" placeholderLabel={t.common.placeholderPhoto} />
                   <h3>{x.name}</h3>
                   {x.description && <p>{x.description}</p>}
                   <div className={p.meta} style={{ marginTop: 14 }}>
-                    {g.seasonal && <Stamp>{t.pastry.seasonal}</Stamp>}
+                    {x.featured && <Stamp>{t.pastry.signature}</Stamp>}
+                    {x.seasonal && <Stamp>{t.pastry.seasonal}</Stamp>}
                     {x.indicativePrice ? <span className={p.price}>{t.pastry.indicative} {rupiah(x.indicativePrice)}</span> : null}
                   </div>
                   {wa && <div style={{ marginTop: 16 }}><Button href={waLink(wa, pastryOrderMessage(locale, x.name ?? undefined))} external variant="ghost">{t.pastry.order}</Button></div>}

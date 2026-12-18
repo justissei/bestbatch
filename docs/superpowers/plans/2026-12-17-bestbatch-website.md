@@ -14,7 +14,7 @@
 
 - Locales: `id` (default) and `en`; every URL is prefixed `/id/…` or `/en/…`; `/` redirects to `/id`. All visitor-facing CMS text fields are `localized: true` with Payload `localization.fallback: true` (EN falls back to ID).
 - Visual tokens copied verbatim from spec §5: ink `#232322`, paper `#f6f5f2`, paper-2 `#efeeea`, greys `#3a3a38 #8b8c8e #a9aaab #d8d6d0 #e4e2dc #ecece8`, line `rgba(35,35,34,.14)`, white; fonts Oswald (headings, uppercase) / Inter (body) / JetBrains Mono (labels, buttons, nav) via `next/font/google`; easing `cubic-bezier(.22,.68,.35,1)`; batch stamp = mono label, 1px ink border, `rotate(-1.1deg)`. Honour `prefers-reduced-motion`. No accent colour.
-- Wordmark "BEST \ BATCH"; tagline "Uncommonly Made ◆ Uncommon Good". Exactly 3 branches: Aloha PIK 2, Golf Island PIK 2, Sunter.
+- Wordmark "BEST \ BATCH"; tagline "Uncommonly Made ◆ Uncommon Goods". Exactly 3 branches: Aloha PIK 2, Golf Island PIK 2, Sunter.
 - Visual reference: `_example/bestbatch.html` (open it; reuse its layout ideas, not its "five venues" copy). Branch data + brand copy source: `_example/best-batchers.zip` → `src/data/branches.ts`, `src/data/products.ts`, `src/i18n/*.json`. Copy data, never code.
 - Money: integer IDR (no decimals) everywhere; display with `Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0})`.
 - Prices, totals, shipping and stock are always computed server-side; client-sent amounts are ignored.

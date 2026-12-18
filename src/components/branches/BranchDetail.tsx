@@ -2,6 +2,9 @@ import type { Branch } from '@/payload-types'
 import type { Dict, Locale } from '@/lib/i18n'
 import { reservationMessage, waLink } from '@/lib/whatsapp'
 import { Button } from '@/components/site/Button'
+import { branchPhotos } from '@/lib/branchPhotos'
+import type { Media } from '@/payload-types'
+import { PhotoCarousel } from './PhotoCarousel'
 import s from './BranchDetail.module.css'
 
 export function BranchDetail({ branch, t, locale, heading = 'h2' }: { branch: Branch; t: Dict; locale: Locale; heading?: 'h1' | 'h2' }) {
@@ -34,9 +37,11 @@ export function BranchDetail({ branch, t, locale, heading = 'h2' }: { branch: Br
           {branch.mapsUrl && <Button href={branch.mapsUrl} external variant="ghost">{t.common.viewOnMaps}</Button>}
         </div>
       </div>
-      {branch.mapsEmbedUrl && (
-        <iframe className={s.map} src={branch.mapsEmbedUrl} title={`${t.locations.mapTitle}: ${branch.name}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" width={640} height={480} />
-      )}
+      <PhotoCarousel
+        photos={branchPhotos<Media>(branch)}
+        name={branch.name}
+        t={{ photos: t.locations.photos, prev: t.locations.prevPhoto, next: t.locations.nextPhoto, placeholder: t.common.placeholderPhoto }}
+      />
     </div>
   )
 }

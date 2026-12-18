@@ -56,7 +56,7 @@ Brief lengkap pemilik ada di percakapan; ringkasannya: identitas brand, pengalam
 
 - Palet monokrom: ink `#232322`, paper `#f6f5f2`, paper-2 `#efeeea`, abu-abu `#3a3a38 / #8b8c8e / #a9aaab / #d8d6d0 / #e4e2dc / #ecece8`, garis `rgba(35,35,34,.14)`, putih. Tanpa warna aksen kecuali pemilik memberikan warna resmi.
 - Tipografi: Oswald (judul, kapital), Inter (teks), JetBrains Mono (label, tombol, navigasi).
-- Wordmark "BEST \ BATCH"; tagline "Uncommonly Made ◆ Uncommon Good".
+- Wordmark "BEST \ BATCH"; tagline "Uncommonly Made ◆ Uncommon Goods".
 - Motif khas: **batch stamp** (label mono berbingkai, miring −1.1°) dipakai untuk lot/tanggal roast, badge, dan status.
 - Easing `cubic-bezier(.22,.68,.35,1)`; animasi halus dan bermakna; hormati `prefers-reduced-motion`.
 - Teks brand (Our Story, Philosophy, Wholesale, angka 12kg/24h) dari HTML boleh dipakai sebagai draf konten — kecuali klaim "lima venue di Jakarta, Bandung, Surabaya, Bali" yang salah; yang benar 3 cabang.

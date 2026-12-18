@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteName": "Best Batch",
-    "tagline": "Uncommonly Made ◆ Uncommon Good",
+    "tagline": "Uncommonly Made ◆ Uncommon Goods",
     "description": "Specialty coffee roastery, artisan pastry, dan tiga coffee shop Best Batch di Jakarta Utara dan PIK 2."
   },
   "nav": {
@@ -239,7 +239,9 @@
     "reserve": "Reservasi lewat WhatsApp",
     "menuHere": "Menu di cabang ini",
     "fullMenu": "Lihat menu lengkap",
-    "mapTitle": "Peta lokasi"
+    "photos": "Foto cabang",
+    "prevPhoto": "Foto sebelumnya",
+    "nextPhoto": "Foto berikutnya"
   },
   "menu": {
     "title": "Menu",
@@ -255,15 +257,18 @@
   },
   "pastry": {
     "title": "Artisan Pastry",
-    "lead": "Laminasi tiga hari, dipanggang setiap pagi di central kitchen, lalu diantar ke ketiga cabang.",
-    "featured": "Andalan",
+    "lead": "Pastry, cake, dan cookies dipanggang setiap pagi di central kitchen, lalu diantar ke ketiga cabang.",
     "seasonal": "Edisi musiman",
-    "all": "Semua pastry",
     "order": "Pesan lewat WhatsApp",
     "indicative": "Mulai",
     "cateringTitle": "Pesanan khusus dan catering",
     "cateringBody": "Kue utuh, box pastry untuk rapat, atau meja pastry untuk acara. Kabari tanggal dan jumlahnya, tim kami membalas di WhatsApp.",
-    "cateringCta": "Tanya catering lewat WhatsApp"
+    "cateringCta": "Tanya catering lewat WhatsApp",
+    "category": "Kategori",
+    "signature": "Andalan",
+    "pastry": "Pastry",
+    "cake": "Cake & Chiffon",
+    "baked": "Cookies & Baked Goods"
   },
   "journal": {
     "title": "Jurnal",

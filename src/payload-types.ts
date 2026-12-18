@@ -317,9 +317,6 @@ export interface Branch {
    * Google Maps link for the "Open in Google Maps" button.
    */
   mapsUrl?: string | null;
-  /**
-   * Embed URL (Share → Embed a map → copy the src).
-   */
   mapsEmbedUrl?: string | null;
   /**
    * Format: 62812xxxx
@@ -351,7 +348,14 @@ export interface Branch {
    * Optional. Left empty, the English site shows the Indonesian text.
    */
   noteEn?: string | null;
+  /**
+   * Cover photo for lists. Also shown on the branch page when Photos is empty.
+   */
   image?: (number | null) | Media;
+  /**
+   * Branch page carousel, in this order. Drag to reorder.
+   */
+  photos?: (number | Media)[] | null;
   active?: boolean | null;
   updatedAt: string;
   createdAt: string;
@@ -521,6 +525,10 @@ export interface Pastry {
    * Short id, lowercase words with dashes.
    */
   slug: string;
+  /**
+   * Which section of the Pastry page it sits in.
+   */
+  category: 'pastry' | 'cake' | 'baked';
   description?: string | null;
   /**
    * Optional. Left empty, the English site shows the Indonesian text.
@@ -1047,6 +1055,7 @@ export interface BranchesSelect<T extends boolean = true> {
   note?: T;
   noteEn?: T;
   image?: T;
+  photos?: T;
   active?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1075,6 +1084,7 @@ export interface MenuItemsSelect<T extends boolean = true> {
 export interface PastriesSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
+  category?: T;
   description?: T;
   descriptionEn?: T;
   image?: T;

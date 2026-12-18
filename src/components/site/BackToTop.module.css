@@ -1,11 +1,14 @@
 .top {
   position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40;
   width: 48px; height: 48px; display: grid; place-items: center;
-  border: 1px solid var(--ink); border-radius: var(--radius); background: var(--ink); color: var(--white);
+  border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink);
+  /* Second glass surface (owner): it floats over content like the header does. */
+  background: rgb(255 255 255 / .7); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
   opacity: 0; visibility: hidden; transform: translateY(12px);
   transition: opacity .25s var(--ease), transform .25s var(--ease), visibility 0s linear .25s, background-color .15s var(--ease), color .15s var(--ease);
 }
 .top[data-shown] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-.top:hover { background: var(--white); color: var(--ink); }
+.top:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .top { background: rgb(255 255 255 / .96); } }
 .top:active { transform: translateY(1px); }
 @media (prefers-reduced-motion: reduce) { .top { transition: none; transform: none; } }

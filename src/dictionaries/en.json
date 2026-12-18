@@ -1,7 +1,7 @@
 {
   "meta": {
     "siteName": "Best Batch",
-    "tagline": "Uncommonly Made ◆ Uncommon Good",
+    "tagline": "Uncommonly Made ◆ Uncommon Goods",
     "description": "Best Batch specialty coffee roastery, artisan pastry, and three coffee shops in North Jakarta and PIK 2."
   },
   "nav": {
@@ -239,7 +239,9 @@
     "reserve": "Reserve via WhatsApp",
     "menuHere": "Menu at this branch",
     "fullMenu": "See the full menu",
-    "mapTitle": "Location map"
+    "photos": "Branch photos",
+    "prevPhoto": "Previous photo",
+    "nextPhoto": "Next photo"
   },
   "menu": {
     "title": "Menu",
@@ -255,15 +257,18 @@
   },
   "pastry": {
     "title": "Artisan Pastry",
-    "lead": "Three-day lamination, baked every morning in our central kitchen and sent to all three branches.",
-    "featured": "Signatures",
+    "lead": "Pastry, cakes and cookies baked every morning in our central kitchen and sent to all three branches.",
     "seasonal": "Seasonal",
-    "all": "All pastry",
     "order": "Order via WhatsApp",
     "indicative": "From",
     "cateringTitle": "Custom orders and catering",
     "cateringBody": "Whole cakes, pastry boxes for meetings, or a pastry table for events. Tell us the date and quantity and our team replies on WhatsApp.",
-    "cateringCta": "Ask about catering on WhatsApp"
+    "cateringCta": "Ask about catering on WhatsApp",
+    "category": "Category",
+    "signature": "Signature",
+    "pastry": "Pastry",
+    "cake": "Cake & Chiffon",
+    "baked": "Cookies & Baked Goods"
   },
   "journal": {
     "title": "Journal",

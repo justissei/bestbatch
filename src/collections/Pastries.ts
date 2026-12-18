@@ -12,6 +12,18 @@ export const Pastries: CollectionConfig = {
   fields: [
     { name: 'name', type: 'text', required: true, admin: { description: 'Same name on both language sites.' } },
     { name: 'slug', type: 'text', required: true, unique: true, index: true, admin: { description: 'Short id, lowercase words with dashes.' } },
+    {
+      name: 'category',
+      type: 'select',
+      required: true,
+      defaultValue: 'pastry',
+      options: [
+        { label: 'Pastry', value: 'pastry' },
+        { label: 'Cake & Chiffon', value: 'cake' },
+        { label: 'Cookies & Baked Goods', value: 'baked' },
+      ],
+      admin: { description: 'Which section of the Pastry page it sits in.' },
+    },
     ...bilingual({ name: 'description', label: 'Description', type: 'textarea' }),
     { name: 'image', type: 'upload', relationTo: 'media' },
     { name: 'featured', type: 'checkbox', defaultValue: false },

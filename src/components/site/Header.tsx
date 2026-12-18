@@ -43,6 +43,7 @@ export function Header({ locale, t, tools }: Props) {
   const isCurrent = (path: string) => pathname?.startsWith(localizedPath(locale, path)) || undefined
 
   return (
+    <>
     <header className={s.header} data-scrolled={scrolled || undefined} data-open={open || undefined}>
       <div className={`container ${s.inner}`}>
         <Link href={localizedPath(locale, '/')} className={s.brand} aria-label="Best Batch">
@@ -71,27 +72,27 @@ export function Header({ locale, t, tools }: Props) {
             aria-label={open ? t.closeMenu : t.openMenu}
             onClick={() => setOpen((o) => !o)}
           >
-            <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
-              {open ? <path d="M5 5l12 12M17 5L5 17" /> : <path d="M3 7h16M3 15h16" />}
+            {/* Two lines that rotate into an X (CSS in .bars). */}
+            <svg className={s.bars} width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
+              <path d="M3 7h16" />
+              <path d="M3 15h16" />
             </svg>
           </button>
         </div>
       </div>
-      {open && (
-        <div id="mobile-nav" data-lenis-prevent className={s.sheet}>
-          <ul>
-            {mainNav.map((n) => (
-              <li key={n.key}><Link className={s.sheetLink} href={localizedPath(locale, n.path)}>{t[n.key]}</Link></li>
-            ))}
-          </ul>
-          <ul style={{ marginTop: 16 }}>
-            {secondaryNav.map((n) => (
-              <li key={n.key}><Link className={s.sheetMinor} href={localizedPath(locale, n.path)}>{t[n.key]}</Link></li>
-            ))}
-          </ul>
-          <div className={s.sheetFoot}><LanguageSwitcher locale={locale} label={t.language} /></div>
-        </div>
-      )}
     </header>
+    {/* Outside <header>: the header's backdrop-filter would otherwise trap this fixed sheet inside its own box.
+        Always mounted so it can animate out; visibility keeps it out of the tab order while closed. */}
+    <div id="mobile-nav" data-lenis-prevent className={s.sheet} data-open={open || undefined}>
+      <ul>
+        {[...mainNav, ...secondaryNav].map((n, i) => (
+          <li key={n.key} style={{ '--i': i } as React.CSSProperties}>
+            <Link className={s.sheetLink} href={localizedPath(locale, n.path)}>{t[n.key]}</Link>
+          </li>
+        ))}
+      </ul>
+      <div className={s.sheetFoot}><LanguageSwitcher locale={locale} label={t.language} /></div>
+    </div>
+    </>
   )
 }

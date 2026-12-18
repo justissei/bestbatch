@@ -9,8 +9,8 @@
 /* The one glass surface on the site (antislop R-10): the bar floats over photography once the page moves. */
 .header[data-scrolled] { --nav-now: 56px; background: rgb(255 255 255 / .72); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .header[data-scrolled] { background: rgb(255 255 255 / .96); } }
-/* backdrop-filter makes the header the containing block for the fixed sheet inside it; drop it while the sheet is open. */
-.header[data-open] { background: var(--white); -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Open menu: header and sheet are one frosted surface (the sheet is a sibling, so the filter no longer traps it). */
+.header[data-open] { background: rgb(255 255 255 / .82); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); }
 .header[data-scrolled] .brand { font-size: 1rem; }
 .inner { height: 100%; display: flex; align-items: center; gap: 24px; }
 .brand { transition: font-size .3s var(--ease); font-size: 1.1rem; text-decoration: none; margin-right: auto; display: inline-flex; min-height: 44px; align-items: center; }
@@ -25,13 +25,28 @@
 .iconBtn:hover { background: var(--grey-100); }
 .burger { composes: iconBtn; }
 .lang { display: none; }
-.sheet { position: fixed; inset: var(--nav-now) 0 0 0; background: var(--white); z-index: 49; overflow-y: auto; padding: 24px var(--gutter) 48px; box-shadow: 0 24px 40px rgba(0,0,0,.08); }
+.sheet {
+  position: fixed; inset: var(--nav-h) 0 0 0; z-index: 49; overflow-y: auto; padding: 24px var(--gutter) 48px;
+  background: rgb(255 255 255 / .82); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: 0 24px 40px rgba(0,0,0,.08);
+  /* Leave: fast ease-in, then hide (visibility waits for the fade). */
+  opacity: 0; visibility: hidden; transform: translateY(-12px);
+  transition: opacity .2s cubic-bezier(.4,0,1,1), transform .2s cubic-bezier(.4,0,1,1), visibility 0s linear .2s;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .sheet, .header[data-open] { background: rgb(255 255 255 / .97); } }
+.header[data-scrolled] + .sheet { top: 56px; }
+/* Enter: slower ease-out. */
+.sheet[data-open] { opacity: 1; visibility: visible; transform: none; transition: opacity .3s var(--ease), transform .3s var(--ease), visibility 0s; }
+.sheet li { opacity: 0; transform: translateY(8px); transition: opacity .15s ease-in, transform .15s ease-in; }
+.sheet[data-open] li { opacity: 1; transform: none; transition: opacity .35s var(--ease), transform .35s var(--ease); transition-delay: calc(60ms + var(--i, 0) * 35ms); }
 .sheet ul { display: grid; }
 .sheetLink { transition: color .15s var(--ease), padding .2s var(--ease); display: flex; align-items: center; min-height: 56px; border-bottom: 1px solid var(--line); font-family: var(--font-display); text-transform: uppercase; font-size: 1.6rem; text-decoration: none; }
-.sheetMinor { display: flex; align-items: center; min-height: 48px; text-decoration: none; color: var(--grey-900); }
-.sheetLink:active, .sheetMinor:active { color: var(--grey-700); }
-@media (hover: hover) { .sheetLink:hover { padding-left: 8px; } .sheetMinor:hover { text-decoration: underline; text-underline-offset: 4px; } }
-@media (prefers-reduced-motion: reduce) { .header, .brand, .sheetLink { transition: none; } }
+.sheetLink:active { color: var(--grey-700); }
+@media (hover: hover) { .sheetLink:hover { padding-left: 8px; } }
+.bars path { transform-box: view-box; transform-origin: 11px 11px; transition: transform .3s var(--ease); }
+.burger[aria-expanded='true'] .bars path:first-child { transform: translateY(4px) rotate(45deg); }
+.burger[aria-expanded='true'] .bars path:last-child { transform: translateY(-4px) rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) { .header, .brand, .sheetLink, .sheet, .sheet li, .bars path { transition: none !important; } }
 .sheetFoot { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; }
 @media (min-width: 1080px) {
   .nav { display: block; }

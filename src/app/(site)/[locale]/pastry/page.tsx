@@ -46,7 +46,7 @@ export default async function PastryPage({ params }: Props) {
                     {g.seasonal && <Stamp>{t.pastry.seasonal}</Stamp>}
                     {x.indicativePrice ? <span className={p.price}>{t.pastry.indicative} {rupiah(x.indicativePrice)}</span> : null}
                   </div>
-                  {wa && <div style={{ marginTop: 16 }}><Button href={waLink(wa, pastryOrderMessage(locale, x.name))} external variant="ghost">{t.pastry.order}</Button></div>}
+                  {wa && <div style={{ marginTop: 16 }}><Button href={waLink(wa, pastryOrderMessage(locale, x.name ?? undefined))} external variant="ghost">{t.pastry.order}</Button></div>}
                 </li>
               ))}
             </ul>

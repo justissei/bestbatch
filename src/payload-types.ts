@@ -308,7 +308,7 @@ export interface Branch {
   name: string;
   slug: string;
   order?: number | null;
-  address: string;
+  address?: string | null;
   postalCode?: string | null;
   /**
    * Link Google Maps untuk tombol "Buka di Google Maps".
@@ -324,14 +324,14 @@ export interface Branch {
   whatsapp: string;
   hours?:
     | {
-        label: string;
+        label?: string | null;
         time: string;
         id?: string | null;
       }[]
     | null;
   facilities?:
     | {
-        label: string;
+        label?: string | null;
         id?: string | null;
       }[]
     | null;
@@ -347,7 +347,7 @@ export interface Branch {
  */
 export interface Media {
   id: number;
-  alt: string;
+  alt?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -394,7 +394,7 @@ export interface Media {
 export interface Product {
   id: number;
   type: 'beans' | 'merch';
-  name: string;
+  name?: string | null;
   slug: string;
   description?: string | null;
   images?: (number | Media)[] | null;
@@ -408,7 +408,7 @@ export interface Product {
    * Beans: per berat (250g, 500g, 1kg). Merch: per ukuran.
    */
   variants: {
-    label: string;
+    label?: string | null;
     price: number;
     /**
      * Stok saat ini. Ubah lewat "Tambah/kurangi stok".
@@ -442,7 +442,7 @@ export interface Product {
  */
 export interface MenuItem {
   id: number;
-  name: string;
+  name?: string | null;
   category: 'coffee' | 'non-coffee' | 'food';
   description?: string | null;
   price: number;
@@ -462,7 +462,7 @@ export interface MenuItem {
  */
 export interface Pastry {
   id: number;
-  name: string;
+  name?: string | null;
   slug: string;
   description?: string | null;
   image?: (number | null) | Media;
@@ -482,7 +482,7 @@ export interface Pastry {
  */
 export interface Article {
   id: number;
-  title: string;
+  title?: string | null;
   slug: string;
   excerpt?: string | null;
   cover?: (number | null) | Media;
@@ -520,7 +520,7 @@ export interface Article {
  */
 export interface Page {
   id: number;
-  title: string;
+  title?: string | null;
   slug: 'terms' | 'refund' | 'privacy';
   body?: {
     root: {
@@ -1088,7 +1088,7 @@ export interface Site {
   grindOptions?:
     | {
         value: string;
-        label: string;
+        label?: string | null;
         description?: string | null;
         id?: string | null;
       }[]
@@ -1114,7 +1114,7 @@ export interface HomePage {
   quoteBy?: string | null;
   principles?:
     | {
-        title: string;
+        title?: string | null;
         body?: string | null;
         id?: string | null;
       }[]
@@ -1124,7 +1124,7 @@ export interface HomePage {
    */
   businessLines?:
     | {
-        title: string;
+        title?: string | null;
         body?: string | null;
         /**
          * Path tanpa bahasa, mis. /roastery
@@ -1147,7 +1147,7 @@ export interface AboutPage {
   chapters?:
     | {
         label?: string | null;
-        title: string;
+        title?: string | null;
         body?: string | null;
         image?: (number | null) | Media;
         id?: string | null;
@@ -1159,7 +1159,7 @@ export interface AboutPage {
   facts?:
     | {
         value: string;
-        label: string;
+        label?: string | null;
         id?: string | null;
       }[]
     | null;

@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CheckoutPage({ params }: Props) {
   const { locale, t } = await pageContext(params)
   const [site, customer] = await Promise.all([getSite(locale), getCurrentCustomer()])
-  const grindLabels = Object.fromEntries((site.grindOptions ?? []).map((g) => [g.value, g.label]))
+  const grindLabels = Object.fromEntries((site.grindOptions ?? []).map((g) => [g.value, g.label ?? g.value]))
   return (
     <>
       <header className={p.head} style={{ paddingBlock: '48px 32px' }}>

@@ -1,6 +1,7 @@
 import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
 import type { CollectionConfig } from 'payload'
 import { anyone, isAdmin } from '@/access'
+import { requiredInDefaultLocale } from '@/fields/requiredInDefaultLocale'
 
 export const Pastries: CollectionConfig = {
   slug: 'pastries',
@@ -9,7 +10,7 @@ export const Pastries: CollectionConfig = {
   access: { read: anyone, create: isAdmin, update: isAdmin, delete: isAdmin },
   defaultSort: 'order',
   fields: [
-    { name: 'name', type: 'text', required: true, localized: true },
+    { name: 'name', type: 'text', validate: requiredInDefaultLocale, localized: true },
     { name: 'slug', type: 'text', required: true, unique: true, index: true },
     { name: 'description', type: 'textarea', localized: true },
     { name: 'image', type: 'upload', relationTo: 'media' },

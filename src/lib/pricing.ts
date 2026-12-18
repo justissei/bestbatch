@@ -46,23 +46,23 @@ export async function priceCart(payload: Payload, lines: CartLine[], locale: Loc
   const items: OrderItem[] = lines.map((l) => {
     const p = byId.get(l.productId)
     if (!p) throw new CartError('NOT_FOUND')
-    if (!p.active) throw new CartError('INACTIVE', p.name)
+    if (!p.active) throw new CartError('INACTIVE', p.name ?? undefined)
     const v = p.variants?.find((x) => x.id === l.variantId)
-    if (!v) throw new CartError('NOT_FOUND', p.name)
+    if (!v) throw new CartError('NOT_FOUND', p.name ?? undefined)
     let grind: string | undefined
     if (p.type === 'beans') {
       grind = l.grind ?? 'whole-bean'
       if (typeof grind !== 'string' || grind.length > 40) throw new CartError('INVALID_GRIND')
       if (grinds.size && !grinds.has(grind)) throw new CartError('INVALID_GRIND')
     }
-    return { product: p.id, variantId: v.id!, name: p.name, variantLabel: v.label, grind, unitPrice: v.price, qty: l.qty, lineTotal: v.price * l.qty, weightGrams: v.weightGrams * l.qty }
+    return { product: p.id, variantId: v.id!, name: p.name ?? '', variantLabel: v.label ?? '', grind, unitPrice: v.price, qty: l.qty, lineTotal: v.price * l.qty, weightGrams: v.weightGrams * l.qty }
   })
 
   // Same variant may appear twice (different grind): check the combined qty against stock.
   const need = new Map<string, number>()
   for (const i of items) need.set(i.variantId, (need.get(i.variantId) ?? 0) + i.qty)
   for (const p of res.docs) for (const v of p.variants ?? []) {
-    if ((need.get(v.id!) ?? 0) > v.stock) throw new CartError('OUT_OF_STOCK', p.name)
+    if ((need.get(v.id!) ?? 0) > v.stock) throw new CartError('OUT_OF_STOCK', p.name ?? undefined)
   }
 
   return { items, subtotal: items.reduce((n, i) => n + i.lineTotal, 0), weightGrams: items.reduce((n, i) => n + i.weightGrams, 0) }

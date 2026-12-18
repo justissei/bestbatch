@@ -5,7 +5,7 @@ import { Wordmark } from './Wordmark'
 import { mainNav, secondaryNav } from './nav'
 import s from './Footer.module.css'
 
-export type FooterBranch = { name: string; slug: string; address: string }
+export type FooterBranch = { name: string; slug: string; address?: string | null }
 export type FooterContact = { email?: string | null; phone?: string | null; instagram?: string | null }
 
 type Props = { locale: Locale; t: Dict; branches: FooterBranch[]; contact: FooterContact }

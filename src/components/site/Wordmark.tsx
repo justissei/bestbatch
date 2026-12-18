@@ -6,7 +6,7 @@ export function Wordmark({ className = '' }: { className?: string }) {
     <span className={`${s.mark} ${className}`}>
       Best<span aria-hidden="true" className={s.slash}>\</span>
       <span className="visually-hidden"> </span>
-      Batch
+      <em className={s.batch}>Batch</em>
     </span>
   )
 }

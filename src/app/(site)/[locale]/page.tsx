@@ -48,7 +48,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <Button href={path('/locations')} variant="ghost">{t.home.heroCtaBranches}</Button>
             </div>
           </div>
-          <div data-parallax><Photo media={home.heroImage} alt="Best Batch" ratio="4 / 5" sizes="(min-width: 960px) 40vw, 100vw" priority placeholderLabel={ph} /></div>
+          <div data-parallax><Photo media={home.heroImage} alt="Best Batch" ratio="4 / 3" sizes="(min-width: 960px) 55vw, 100vw" priority placeholderLabel={ph} /></div>
         </div>
       </section>
 

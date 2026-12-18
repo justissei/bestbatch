@@ -1,11 +1,15 @@
 import type { CollectionConfig } from 'payload'
 import { anyone, isAdminOrStaff } from '@/access'
+import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
+import { requiredInDefaultLocale } from '@/fields/requiredInDefaultLocale'
 
 export const Media: CollectionConfig = {
   slug: 'media',
   admin: { group: 'Konten' },
+  // Replacing a file deletes the old one, so cached pages must refresh or they point at a missing image.
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   access: { read: anyone, create: isAdminOrStaff, update: isAdminOrStaff, delete: isAdminOrStaff },
-  fields: [{ name: 'alt', type: 'text', required: true, localized: true }],
+  fields: [{ name: 'alt', type: 'text', validate: requiredInDefaultLocale, localized: true }],
   upload: {
     mimeTypes: ['image/*'],
     imageSizes: [

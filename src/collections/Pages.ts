@@ -1,6 +1,7 @@
 import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
 import type { CollectionConfig } from 'payload'
 import { anyone, isAdmin } from '@/access'
+import { requiredInDefaultLocale } from '@/fields/requiredInDefaultLocale'
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -9,7 +10,7 @@ export const Pages: CollectionConfig = {
   admin: { useAsTitle: 'title', group: 'Konten' },
   access: { read: anyone, create: isAdmin, update: isAdmin, delete: isAdmin },
   fields: [
-    { name: 'title', type: 'text', required: true, localized: true },
+    { name: 'title', type: 'text', validate: requiredInDefaultLocale, localized: true },
     {
       name: 'slug',
       type: 'select',

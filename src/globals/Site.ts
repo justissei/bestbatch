@@ -1,6 +1,7 @@
 import { revalidateGlobal } from '@/hooks/revalidate'
 import type { GlobalConfig } from 'payload'
 import { anyone, isAdmin } from '@/access'
+import { requiredInDefaultLocale } from '@/fields/requiredInDefaultLocale'
 
 export const Site: GlobalConfig = {
   slug: 'site',
@@ -27,7 +28,7 @@ export const Site: GlobalConfig = {
       admin: { description: 'Pilihan gilingan biji kopi (bahasa barista). Urutan = urutan tampil.' },
       fields: [
         { name: 'value', type: 'text', required: true },
-        { name: 'label', type: 'text', required: true, localized: true },
+        { name: 'label', type: 'text', validate: requiredInDefaultLocale, localized: true },
         { name: 'description', type: 'text', localized: true },
       ],
     },

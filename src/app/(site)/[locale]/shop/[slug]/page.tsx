@@ -23,7 +23,7 @@ export default async function ProductPage({ params }: Props) {
   const { locale, t } = await pageContext(params)
   const [product, site] = await Promise.all([getProduct(locale, (await params).slug), getSite(locale)])
   if (!product) notFound()
-  const grinds = (site.grindOptions ?? []).map((g) => ({ value: g.value, label: g.label, description: g.description }))
+  const grinds = (site.grindOptions ?? []).map((g) => ({ value: g.value, label: g.label ?? g.value, description: g.description ?? undefined }))
   const facts = product.type === 'beans'
     ? ([
         [t.product.origin, product.origin],

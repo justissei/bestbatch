@@ -1,6 +1,7 @@
 import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
 import type { CollectionBeforeChangeHook, CollectionConfig } from 'payload'
 import { isAdmin, isAdminFieldLevel, isStaffUser } from '@/access'
+import { requiredInDefaultLocale } from '@/fields/requiredInDefaultLocale'
 
 const beansOnly = (_: unknown, sibling: { type?: string }) => sibling?.type === 'beans'
 
@@ -43,7 +44,7 @@ export const Products: CollectionConfig = {
         { label: 'Merchandise', value: 'merch' },
       ],
     },
-    { name: 'name', type: 'text', required: true, localized: true },
+    { name: 'name', type: 'text', validate: requiredInDefaultLocale, localized: true },
     { name: 'slug', type: 'text', required: true, unique: true, index: true },
     { name: 'description', type: 'textarea', localized: true },
     { name: 'images', type: 'upload', relationTo: 'media', hasMany: true },
@@ -57,7 +58,7 @@ export const Products: CollectionConfig = {
       minRows: 1,
       admin: { description: 'Beans: per berat (250g, 500g, 1kg). Merch: per ukuran.' },
       fields: [
-        { name: 'label', type: 'text', required: true, localized: true },
+        { name: 'label', type: 'text', validate: requiredInDefaultLocale, localized: true },
         { name: 'price', type: 'number', required: true, min: 0, access: { update: isAdminFieldLevel } },
         { name: 'stock', type: 'number', required: true, min: 0, defaultValue: 0, admin: { readOnly: true, description: 'Stok saat ini. Ubah lewat "Tambah/kurangi stok".' } },
         { name: 'stockAdjust', type: 'number', defaultValue: 0, admin: { description: 'Tambah/kurangi stok: isi +10 setelah restock, -2 untuk barang rusak. Kembali ke 0 setelah disimpan.' } },

@@ -5,7 +5,7 @@ import s from './Photo.module.css'
 
 type Props = {
   media?: number | Media | null
-  alt: string
+  alt?: string | null
   ratio?: string
   sizes: string
   priority?: boolean
@@ -21,9 +21,9 @@ export function Photo({ media, alt, ratio = '4 / 3', sizes, priority, placeholde
   return (
     <div className={`${s.frame} ${className}`} style={{ aspectRatio: ratio }}>
       {src ? (
-        <Image src={src} alt={m?.alt || alt} fill sizes={sizes} priority={priority} fetchPriority={priority ? 'high' : undefined} />
+        <Image src={src} alt={m?.alt || alt || ""} fill sizes={sizes} priority={priority} fetchPriority={priority ? 'high' : undefined} />
       ) : (
-        <div className={s.placeholder} role="img" aria-label={`${alt}. ${placeholderLabel}`}>
+        <div className={s.placeholder} role="img" aria-label={`${alt ?? ""}. ${placeholderLabel}`}>
           {placeholderLabel && <Stamp tone="ghost">{placeholderLabel}</Stamp>}
         </div>
       )}

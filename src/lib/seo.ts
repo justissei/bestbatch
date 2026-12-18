@@ -5,14 +5,14 @@ import type { Locale } from '@/lib/i18n'
 export const siteUrl = () => (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '')
 const url = (locale: string, path: string) => `${siteUrl()}/${locale}${path === '/' ? '' : path}`
 
-type Input = { locale: Locale; path: string; title: string; description?: string | null; image?: string | null; noindex?: boolean }
+type Input = { locale: Locale; path: string; title?: string | null; description?: string | null; image?: string | null; noindex?: boolean }
 
 export function pageMetadata({ locale, path, title, description, image, noindex }: Input): Metadata {
   return {
-    title,
+    title: title ?? undefined,
     description: description || undefined,
     alternates: { canonical: url(locale, path), languages: { id: url('id', path), en: url('en', path), 'x-default': url('id', path) } },
-    openGraph: { title, description: description || undefined, url: url(locale, path), siteName: 'Best Batch', locale: locale === 'id' ? 'id_ID' : 'en_US', type: 'website', images: image ? [image] : undefined },
+    openGraph: { title: title ?? undefined, description: description || undefined, url: url(locale, path), siteName: 'Best Batch', locale: locale === 'id' ? 'id_ID' : 'en_US', type: 'website', images: image ? [image] : undefined },
     robots: noindex ? { index: false } : undefined,
   }
 }

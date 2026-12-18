@@ -1,6 +1,7 @@
 import { revalidateGlobal } from '@/hooks/revalidate'
 import type { GlobalConfig } from 'payload'
 import { anyone, isAdmin } from '@/access'
+import { requiredInDefaultLocale } from '@/fields/requiredInDefaultLocale'
 
 export const HomePage: GlobalConfig = {
   slug: 'home-page',
@@ -19,7 +20,7 @@ export const HomePage: GlobalConfig = {
       name: 'principles',
       type: 'array',
       fields: [
-        { name: 'title', type: 'text', required: true, localized: true },
+        { name: 'title', type: 'text', validate: requiredInDefaultLocale, localized: true },
         { name: 'body', type: 'textarea', localized: true },
       ],
     },
@@ -28,7 +29,7 @@ export const HomePage: GlobalConfig = {
       type: 'array',
       admin: { description: 'Lini bisnis (cafés, roastery, pastry, central kitchen).' },
       fields: [
-        { name: 'title', type: 'text', required: true, localized: true },
+        { name: 'title', type: 'text', validate: requiredInDefaultLocale, localized: true },
         { name: 'body', type: 'textarea', localized: true },
         { name: 'link', type: 'text', admin: { description: 'Path tanpa bahasa, mis. /roastery' } },
         { name: 'image', type: 'upload', relationTo: 'media' },

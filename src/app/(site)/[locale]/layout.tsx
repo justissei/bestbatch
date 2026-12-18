@@ -38,7 +38,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!isLocale(locale)) notFound()
   const t = await getDictionary(locale)
   const [chrome, site] = await Promise.all([getSiteChrome(locale), getSite(locale)])
-  const grindLabels = Object.fromEntries((site.grindOptions ?? []).map((g) => [g.value, g.label]))
+  const grindLabels = Object.fromEntries((site.grindOptions ?? []).map((g) => [g.value, g.label ?? g.value]))
   const tools = (
     <>
       <Link href={localizedPath(locale, '/search')} aria-label={t.search.title} style={{ width: 44, height: 44, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>

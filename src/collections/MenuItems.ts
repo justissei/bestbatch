@@ -1,6 +1,7 @@
 import { revalidateAfterChange, revalidateAfterDelete } from '@/hooks/revalidate'
 import type { CollectionConfig } from 'payload'
 import { anyone, isAdmin, isAdminFieldLevel, isAdminOrStaff } from '@/access'
+import { requiredInDefaultLocale } from '@/fields/requiredInDefaultLocale'
 
 export const MenuItems: CollectionConfig = {
   slug: 'menu-items',
@@ -10,7 +11,7 @@ export const MenuItems: CollectionConfig = {
   access: { read: anyone, create: isAdmin, update: isAdminOrStaff, delete: isAdmin },
   defaultSort: 'order',
   fields: [
-    { name: 'name', type: 'text', required: true, localized: true },
+    { name: 'name', type: 'text', validate: requiredInDefaultLocale, localized: true },
     {
       name: 'category',
       type: 'select',
